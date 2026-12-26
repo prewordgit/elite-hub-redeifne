@@ -50,7 +50,8 @@ export function HeroCarousel() {
         <div className="eh-hero-copy-inner">
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeBanner.id}
+              className="eh-hero-slide-content"
+              key={activeBanner.id>
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
@@ -58,7 +59,7 @@ export function HeroCarousel() {
             >
               <h1>{activeBanner.title}</h1>
               <p>{activeBanner.subtitle}</p>
-              <Link to={activeBanner.buttonLink || "/search"} className="eh-primary-button">
+              <Link to={activeBanner.buttonLink || "/search"} className="eh-primary-button eh-hero-cta">
                 {activeBanner.buttonText || (bn ? "এখনই দেখুন" : "EXPLORE NOW")}
                 <ArrowRight className="w-4 h-4" />
               </Link>
