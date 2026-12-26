@@ -94,6 +94,20 @@ export function ProductCard({
 
 
           <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={(e) => {
+              e.preventDefault();
+              onQuickView();
+            }}
+            disabled={!product.inStock}
+            className="flex-1 max-w-xs py-2 px-3 rounded-md bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed pointer-events-auto"
+          >
+            <ShoppingCart className="inline h-4 w-4 mr-1" />
+            Quick View
+          </motion.button>
+
+          <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             onClick={(e) => {
