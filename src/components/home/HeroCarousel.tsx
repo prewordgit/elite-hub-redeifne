@@ -51,7 +51,7 @@ export function HeroCarousel() {
           <AnimatePresence mode="wait">
             <motion.div
               className="eh-hero-slide-content"
-              key={activeBanner.id>
+              key={activeBanner.id}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
