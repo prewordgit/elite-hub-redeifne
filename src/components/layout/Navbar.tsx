@@ -20,14 +20,14 @@ export function Navbar() {
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] md:hidden transition-all duration-300"
+          className="fixed inset-0 bg-black/55 z-[60] md:hidden transition-all duration-300"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}
 
       {/* Mobile Sidebar */}
       <div
-        className={`fixed inset-y-0 left-0 transform ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"} md:hidden transition-transform duration-300 ease-in-out w-[85%] max-w-[360px] bg-white z-[70] h-full flex flex-col shadow-2xl`}
+        className={`fixed inset-y-0 left-0 transform ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"} md:hidden transition-transform duration-300 ease-in-out w-[85%] max-w-[360px] bg-white z-[70] h-full flex flex-col shadow-none border-r border-gray-200`}
       >
         <div className="flex justify-between items-center p-5 border-b border-gray-100">
           <span className="text-xl font-black tracking-tight italic flex items-center">
@@ -242,7 +242,7 @@ export function Navbar() {
       </div>
 
       {/* MAIN HEADER WITH GLASSMORPHISM */}
-      <header className="site-header border-b border-slate-100 sticky top-0 bg-white/95 backdrop-blur-md z-50 transition-all duration-300 shadow-none">
+      <header className="site-header border-b border-slate-100 sticky top-0 bg-white z-50 transition-all duration-300 shadow-none">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-2.5 md:py-3 flex items-center justify-between gap-4 w-full relative min-h-[58px]">
           
           {isMobileSearchOpen ? (
