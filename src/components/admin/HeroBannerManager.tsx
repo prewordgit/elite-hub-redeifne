@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { ArrowDown, ArrowUp, Image as ImageIcon, Pencil, Plus, Trash2, X } from "lucide-react";
 import { getHeroBanners, saveHeroBanners, type HeroBanner } from "../../data/heroBanners";
@@ -23,7 +23,7 @@ const compressImage = (file: File, maxWidth: number): Promise<string> =>
         reader.onload = () => resolve(String(reader.result));
         reader.onerror = () => reject(new Error("Could not read this image."));
         reader.readAsDataURL(blob);
-      }, "image/jpeg", 0.78);
+      }, "image/jpeg", 0.62);
     };
     image.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error("Could not load this image.")); };
     image.src = objectUrl;
@@ -45,10 +45,6 @@ export function HeroBannerManager() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    saveHeroBanners(banners);
-  }, [banners]);
-
   const updateField = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
   };
@@ -58,7 +54,7 @@ export function HeroBannerManager() {
     if (!file) return;
     setMessage("");
     try {
-      const imageData = await compressImage(file, field === "desktopImage" ? 1800 : 1000);
+      const imageData = await compressImage(file, field === "desktopImage" ? 1400 : 800);
       updateField(field, imageData);
       setMessage((field === "desktopImage" ? "Desktop" : "Mobile") + " image uploaded. Save the banner to apply it.");
     } catch (error) {
@@ -78,19 +74,17 @@ export function HeroBannerManager() {
       setMessage("Please add a title, upload a desktop image and enter a button link.");
       return;
     }
-    if (editingId) {
-      setBanners((current) => current.map((banner) =>
-        banner.id === editingId ? { ...banner, ...form, title: form.title.trim(), order: banner.order } : banner
-      ));
-      setMessage("Banner updated.");
-    } else {
-      setBanners((current) => [
-        ...current,
-        { ...form, id: `hero-${Date.now()}`, title: form.title.trim(), order: current.length },
-      ]);
-      setMessage("Banner added.");
+    const nextBanners = editingId
+      ? banners.map((banner) => banner.id === editingId ? { ...banner, ...form, title: form.title.trim(), order: banner.order } : banner)
+      : [...banners, { ...form, id: `hero-${Date.now()}`, title: form.title.trim(), order: banners.length }];
+    try {
+      saveHeroBanners(nextBanners);
+      setBanners(nextBanners);
+      setMessage(editingId ? "Banner updated successfully." : "Banner added successfully.");
+      resetForm();
+    } catch {
+      setMessage("Could not save this banner. Browser storage may be full. Try a smaller image or remove an old banner.");
     }
-    resetForm();
   };
 
   const editBanner = (banner: HeroBanner) => {
@@ -102,28 +96,40 @@ export function HeroBannerManager() {
 
   const deleteBanner = (id: string) => {
     if (!window.confirm("Delete this banner?")) return;
-    setBanners((current) => current
-      .filter((banner) => banner.id !== id)
-      .map((banner, index) => ({ ...banner, order: index })));
-    if (editingId === id) resetForm();
-    setMessage("Banner deleted.");
+    const nextBanners = banners.filter((banner) => banner.id !== id).map((banner, index) => ({ ...banner, order: index }));
+    try {
+      saveHeroBanners(nextBanners);
+      setBanners(nextBanners);
+      if (editingId === id) resetForm();
+      setMessage("Banner deleted.");
+    } catch {
+      setMessage("Could not update banner storage. Please try again.");
+    }
   };
 
   const toggleActive = (id: string) => {
-    setBanners((current) => current.map((banner) =>
-      banner.id === id ? { ...banner, isActive: !banner.isActive } : banner
-    ));
+    const nextBanners = banners.map((banner) => banner.id === id ? { ...banner, isActive: !banner.isActive } : banner);
+    try {
+      saveHeroBanners(nextBanners);
+      setBanners(nextBanners);
+    } catch {
+      setMessage("Could not update banner storage. Browser storage may be full.");
+    }
   };
 
   const moveBanner = (id: string, direction: -1 | 1) => {
-    setBanners((current) => {
-      const sorted = [...current].sort((a, b) => a.order - b.order);
-      const index = sorted.findIndex((banner) => banner.id === id);
-      const nextIndex = index + direction;
-      if (index < 0 || nextIndex < 0 || nextIndex >= sorted.length) return current;
-      [sorted[index], sorted[nextIndex]] = [sorted[nextIndex], sorted[index]];
-      return sorted.map((banner, order) => ({ ...banner, order }));
-    });
+    const sorted = [...banners].sort((a, b) => a.order - b.order);
+    const index = sorted.findIndex((banner) => banner.id === id);
+    const nextIndex = index + direction;
+    if (index < 0 || nextIndex < 0 || nextIndex >= sorted.length) return;
+    [sorted[index], sorted[nextIndex]] = [sorted[nextIndex], sorted[index]];
+    const nextBanners = sorted.map((banner, order) => ({ ...banner, order }));
+    try {
+      saveHeroBanners(nextBanners);
+      setBanners(nextBanners);
+    } catch {
+      setMessage("Could not update banner order. Browser storage may be full.");
+    }
   };
 
   const inputClass = "w-full rounded-md border border-gray-200 bg-white px-3 py-3 text-sm text-gray-900 outline-none focus:border-brand-orange";
