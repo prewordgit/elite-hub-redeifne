@@ -18,7 +18,7 @@ import { VisualCatalogue } from "../components/shop/VisualCatalogue";
 import { Container, SectionHeader } from "../components/ui/HomePrimitives";
 
 export function Home() {
-  const { t, language } = useLanguage();
+  const { language } = useLanguage();
   const [email, setEmail] = useState("");
   const [isSubscribed, setIsSubscribed] = useState(false);
 
