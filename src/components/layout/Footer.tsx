@@ -39,8 +39,8 @@ export function Footer() {
                 <Truck className="w-5 h-5" />
               </div>
               <div>
-                <h5 className="text-[13px] font-bold tracking-wider uppercase text-white">Free Shipping</h5>
-                <p className="text-[11px] text-gray-400 mt-1 font-medium">On all orders above BDT 2500</p>
+                <h5 className="text-[13px] font-bold tracking-wider uppercase text-white">Delivery across Bangladesh</h5>
+                <p className="text-[11px] text-gray-400 mt-1 font-medium">Free delivery on orders above BDT 2,500</p>
               </div>
             </div>
             <div className="flex items-center gap-4 group">
@@ -49,7 +49,7 @@ export function Footer() {
               </div>
               <div>
                 <h5 className="text-[13px] font-bold tracking-wider uppercase text-white">Easy Exchanges</h5>
-                <p className="text-[11px] text-gray-400 mt-1 font-medium">Hassle-free 7-day doorstep exchange</p>
+                <p className="text-[11px] text-gray-400 mt-1 font-medium">7-day exchange policy</p>
               </div>
             </div>
             <div className="flex items-center gap-4 group">
@@ -57,8 +57,8 @@ export function Footer() {
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h5 className="text-[13px] font-bold tracking-wider uppercase text-white">Secure Payment</h5>
-                <p className="text-[11px] text-gray-400 mt-1 font-medium">100% verified SSL secure payment</p>
+                <h5 className="text-[13px] font-bold tracking-wider uppercase text-white">Secure Checkout</h5>
+                <p className="text-[11px] text-gray-400 mt-1 font-medium">Payments processed through SSLCommerz</p>
               </div>
             </div>
             <div className="flex items-center gap-4 group">
@@ -66,8 +66,8 @@ export function Footer() {
                 <Headphones className="w-5 h-5" />
               </div>
               <div>
-                <h5 className="text-[13px] font-bold tracking-wider uppercase text-white">24/7 Support</h5>
-                <p className="text-[11px] text-gray-400 mt-1 font-medium">Direct helpline {phoneNumber}</p>
+                <h5 className="text-[13px] font-bold tracking-wider uppercase text-white">Need a hand?</h5>
+                <p className="text-[11px] text-gray-400 mt-1 font-medium">Call us at {phoneNumber}</p>
               </div>
             </div>
           </div>
@@ -251,7 +251,7 @@ export function Footer() {
                 </button>
               </form>
               <p className="text-[10px] text-gray-500 mt-3.5 font-medium leading-relaxed">
-                By subscribing you agree to receive promotional updates from {storeName}.
+                Get updates on new drops and restocks.
               </p>
             </div>
           </div>
