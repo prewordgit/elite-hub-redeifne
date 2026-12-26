@@ -148,15 +148,9 @@ export function Footer() {
                   <div>
                     <div className="flex items-center gap-1">
                       <span className="font-bold text-[14px] text-white tracking-tight leading-none">{storeName}</span>
-                      <svg className="w-3.5 h-3.5 text-[#1877f2] fill-current shrink-0" viewBox="0 0 24 24">
-                        <path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.75 8.6 1.5 6.71 4.7 3.1 5.52l.34 3.69L1 12l2.44 2.79-.34 3.69 3.61.82 1.89 3.2L12 21.25l3.4 1.25 1.89-3.2 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z" />
-                      </svg>
+
                     </div>
-                    <div className="flex items-center gap-1 text-[10px] text-gray-400 font-medium mt-1">
-                      <span className="hover:underline cursor-pointer">930K followers</span>
-                      <span className="text-gray-600 font-normal">•</span>
-                      <span className="hover:underline cursor-pointer">1 following</span>
-                    </div>
+                    <p className="text-[10px] text-gray-400 mt-1">Follow our page for new drops.</p>
                   </div>
                 </div>
                 <a 
