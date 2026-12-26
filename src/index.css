@@ -356,28 +356,125 @@ p, li, dt, dd, blockquote, label, small,
 .eh-product-add-button:disabled { opacity:.45; cursor:not-allowed; }
 .eh-product-photo { border-radius:var(--eh-radius-card); background:var(--eh-color-surface); }
 
-/* Figma header alignment; preserve existing navigation/search controls */
-.site-header .site-logo { position: static; transform: none; flex: 0 0 auto; }
-.site-header > div > div:first-child { flex: 0 0 auto; }
-.site-header nav { display: none; }
-.site-header .header-search { display: flex; width: min(36vw, 520px); margin-inline: auto; }
-.site-header > div { justify-content: space-between; gap: 24px; }
-.site-header .header-search input { height: 48px; padding-block: 12px; background: var(--eh-color-surface); border: 1px solid transparent; }
-.site-header .header-search input:focus { border-color: var(--eh-color-line); }
-@media (max-width: 1279px) {
-  .site-header .header-search { display: none; }
-}
-@media (max-width: 767px) {
-  .site-header .site-logo { position: absolute; left: 16px; }
-  .site-header > div { min-height: 56px; }
-}
 
+
+/* Targeted Figma refinements: promotion surface, mobile form and header */
+.eh-promo-section {
+  padding: 48px 0;
+  background: var(--eh-color-surface);
+}
+.eh-promo-card {
+  min-height: 300px;
+  padding: 56px 32px;
+  border: 1px solid #e8e8e4;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 12px 36px rgba(26, 26, 26, 0.055);
+}
+.eh-promo-form {
+  width: min(100%, 520px);
+  align-items: stretch;
+  gap: 12px;
+}
+.eh-promo-form input {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 50px;
+  height: 50px;
+  padding: 0 20px;
+  line-height: 1.4;
+}
+.eh-promo-button {
+  min-height: 50px;
+  height: 50px;
+  white-space: nowrap;
+}
 @media (max-width: 767px) {
-  .site-header > div > div:first-child .md\:hidden {
+  .eh-promo-section {
+    padding: 24px 0 32px;
+  }
+  .eh-promo-card {
+    width: 100%;
+    min-height: 0;
+    padding: 36px 20px;
+    border-radius: 18px;
+  }
+  .eh-promo-card h2 {
+    max-width: 320px;
+    line-height: 1.15;
+  }
+  .eh-promo-card p {
+    max-width: 300px;
+    margin: 12px 0 22px;
+  }
+  .eh-promo-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+  .eh-promo-form input,
+  .eh-promo-form .eh-promo-button,
+  .eh-promo-form button {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    height: 50px;
+    margin: 0;
+    align-items: center;
+    justify-content: center;
+  }
+  .eh-promo-form input {
+    padding: 0 18px;
+    text-align: left;
+    border-radius: 999px;
+    font-size: 14px;
+  }
+  .eh-promo-form input::placeholder {
+    opacity: 1;
+  }
+
+  /* Menu remains left; logo is centered against the full header width. */
+  .site-header > div {
+    position: relative;
+    min-height: 60px;
+    padding-left: 16px;
+    padding-right: 16px;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .site-header > div > div:first-child {
+    position: static;
+    flex: 1 1 0;
+    justify-content: flex-start;
+  }
+  .site-header > div > div:first-child .md\\:hidden {
+    position: static;
+    display: flex;
+    transform: none;
+    gap: 6px;
+  }
+  .site-header .site-logo {
     position: absolute;
-    right: 104px;
+    left: 50%;
     top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
+    z-index: 3;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+  .site-header .site-logo a {
+    justify-content: center;
+    font-size: 18px;
+  }
+  .site-header .site-logo a svg {
+    display: none;
+  }
+  .site-header > div > div:last-child {
+    flex: 1 1 0;
+    justify-content: flex-end;
+    gap: 10px;
   }
 }
