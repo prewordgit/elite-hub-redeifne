@@ -1,3 +1,5 @@
+import defaultHeroImage from "../assets/images/regenerated_image_1779280886569.jpg";
+
 export interface HeroBanner {
   id: string;
   title: string;
@@ -17,8 +19,8 @@ export const DEFAULT_HERO_BANNERS: HeroBanner[] = [
     id: "hero-default",
     title: "MADE FOR THE EVERYDAY.",
     subtitle: "Dhaka streetwear. Easy fits for every day.",
-    desktopImage: "/src/assets/images/regenerated_image_1779280886569.jpg",
-    mobileImage: "/src/assets/images/regenerated_image_1779280886569.jpg",
+    desktopImage: defaultHeroImage,
+    mobileImage: defaultHeroImage,
     buttonText: "EXPLORE NOW",
     buttonLink: "/search?category=New",
     isActive: true,
