@@ -393,3 +393,21 @@ button, input, textarea, select, nav a, label {
     padding: 48px 22px;
   }
 }
+
+
+/* Site-wide font-weight refinement — presentation only */
+body {
+  font-weight: 400;
+}
+
+h1, h2, h3, h4, h5, h6,
+.home-page .home-collection h2,
+.home-page .home-promo h2,
+#visual-catalogue h2 {
+  font-weight: 600 !important;
+}
+
+p, li, dt, dd, blockquote, label, small,
+.product-info, .cart-page, .product-detail-page {
+  font-weight: 400 !important;
+}
