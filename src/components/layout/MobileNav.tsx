@@ -7,9 +7,9 @@ export function MobileNav() {
   const { cartCount, setIsCartOpen } = useCart();
 
   return (
-    <div className="fixed bottom-0 left-0 w-full bg-white border-t border-gray-100 z-50 md:hidden pb-safe">
+    <div className="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 z-50 md:hidden pb-safe mobile-nav">
       <div className="flex justify-between items-center px-6 py-1.5">
-        <Link to="/" className={`flex flex-col items-center gap-0.5 ${pathname === '/' ? 'text-brand-orange' : 'text-gray-400'}`}>
+        <Link to="/" className={`flex flex-col items-center gap-0.5 ${pathname === '/' ? 'text-brand-orange' : 'text-gray-600'}`}>
           <Home className="w-5 h-5" />
           <span className="text-[9px] font-bold uppercase tracking-widest leading-none">Shop</span>
         </Link>
