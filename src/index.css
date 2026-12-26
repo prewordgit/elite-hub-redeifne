@@ -103,3 +103,12 @@
   .cart-row > a { width: 88px; }
   .cart-summary { border-radius: 22px; }
 }
+
+/* Shop filters — aligned with the clean slate storefront */
+.elite-filters-panel { color: #171717; }
+.elite-filters-panel > div:first-child { border-color: #e2e8f0; }
+.elite-filters-panel input[type="number"] { border-radius: 9999px; }
+.elite-filters-panel input[type="number"]:focus { --tw-ring-color: #e2e8f0; }
+.elite-filters-panel .overflow-y-auto { scrollbar-color: #cbd5e1 transparent; scrollbar-width: thin; }
+.elite-filters-panel .overflow-y-auto::-webkit-scrollbar { width: 4px; }
+.elite-filters-panel .overflow-y-auto::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
