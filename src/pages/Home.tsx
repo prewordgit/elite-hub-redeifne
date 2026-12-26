@@ -45,7 +45,7 @@ export function Home() {
         <meta name="description" content="Elite Hub is Bangladesh's premium streetwear brand, bridging urban aesthetics with premium comfort and quality. Shop the latest collection of T-shirts, hoodies, and more." />
       </Helmet>
       {/* Hero Section */}
-      <section className="home-hero relative h-[76vh] min-h-[560px] bg-gray-100 flex items-center overflow-hidden">
+      <section className="relative h-[80vh] min-h-[600px] bg-gray-100 flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <motion.img
             initial={{ scale: 1.12 }}
