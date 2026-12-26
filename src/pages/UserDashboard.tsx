@@ -318,74 +318,67 @@ export function UserDashboard({ initialTab }: { initialTab?: string }) {
         )}
       </AnimatePresence>
 
-      {/* USER HEADER BANNER HERO */}
-      <div className="relative bg-gradient-to-br from-neutral-900 via-neutral-950 to-black rounded-3xl p-6 md:p-8 lg:p-10 text-white mb-10 overflow-hidden shadow-xl border border-white/5">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-brand-orange/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-10 -left-10 w-60 h-60 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-        
-        <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
-            <div className="relative">
-              <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[24px] md:text-[28px] font-black tracking-tighter italic text-brand-orange shadow-inner">
-                {profile.firstName[0]}{profile.lastName[0]}
-              </div>
-              <span className="absolute bottom-0.5 right-0.5 w-6 h-6 bg-brand-orange text-white rounded-full flex items-center justify-center shadow border-2 border-neutral-950">
-                <Award className="w-3.5 h-3.5" />
-              </span>
+      {/* COMPACT ACCOUNT PROFILE HEADER */}
+      <section className="account-profile-header rounded-2xl border border-gray-200 bg-white p-5 md:p-7 mb-6 md:mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="flex items-center gap-4 min-w-0">
+            <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-lg md:text-xl font-semibold text-gray-800 shrink-0">
+              {profile.firstName[0]}{profile.lastName[0]}
             </div>
-            
-            <div>
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-                <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tight font-sans">
-                  {profile.firstName} {profile.lastName}
-                </h1>
-                <span className="bg-brand-orange/15 border border-brand-orange/30 text-brand-orange text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full flex items-center gap-1">
-                  <Sparkles className="w-3 h-3" /> Elite VIP Tier
-                </span>
-              </div>
-              <p className="text-gray-400 text-[13px] mt-1.5 font-medium font-sans">
-                {profile.email} • {profile.phone}
-              </p>
-              <p className="text-[11px] text-gray-500 mt-2 font-medium tracking-wide uppercase">
-                Member since October 2023
-              </p>
+            <div className="min-w-0">
+              <h1 className="text-xl md:text-2xl font-semibold text-gray-900 tracking-tight">
+                {profile.firstName} {profile.lastName}
+              </h1>
+              <p className="text-sm text-gray-500 mt-1 break-all">{profile.email}</p>
+              <p className="text-sm text-gray-500">{profile.phone}</p>
+              <p className="text-xs text-gray-400 mt-1">Member since October 2023</p>
             </div>
           </div>
-
-          {/* Core Metrics Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-white/[0.02] border border-white/5 rounded-2xl p-4 md:p-5 max-w-full lg:max-w-2xl w-full">
-            <div className="flex flex-col">
-              <span className="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Total Orders</span>
-              <span className="text-xl md:text-2xl font-black mt-1 text-white">02</span>
-              <span className="text-[10px] text-gray-500 mt-1 flex items-center gap-1 font-medium"><Check className="w-3 h-3 text-green-500" /> 1 Completed</span>
-            </div>
-            <div className="flex flex-col border-l border-white/5 pl-4">
-              <span className="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Wishlist Items</span>
-              <span className="text-xl md:text-2xl font-black mt-1 text-white">{wishlistIds.length}</span>
-              <span className="text-[10px] text-gray-500 mt-1 hover:underline cursor-pointer font-medium" onClick={() => setActiveTab("wishlist")}>View wishlist</span>
-            </div>
-            <div className="flex flex-col border-l border-white/5 pl-4">
-              <span className="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Loyalty Points</span>
-              <span className="text-xl md:text-2xl font-black mt-1 text-brand-orange">1,250</span>
-              <span className="text-[10px] text-gray-400 mt-1 font-medium">BDT 125 Wallet</span>
-            </div>
-            <div className="flex flex-col border-l border-white/5 pl-4">
-              <span className="text-[10px] uppercase tracking-wider text-gray-400 font-bold">Active Cargo</span>
-              <span className="text-xl md:text-2xl font-black mt-1 text-green-400 animate-pulse">1</span>
-              <span className="text-[10px] text-gray-500 mt-1 font-medium">In Transit</span>
-            </div>
+          <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+            <button
+              onClick={() => {
+                setActiveTab("profile");
+                setIsEditingProfile(true);
+                setIsAddingAddress(false);
+              }}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-black text-white px-4 py-2.5 text-xs font-medium hover:bg-neutral-800 transition-colors"
+            >
+              <Edit3 className="w-4 h-4" /> Edit Profile
+            </button>
+            <button
+              onClick={() => triggerToast("Logged out successfully! Redirecting...")}
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 text-gray-700 px-4 py-2.5 text-xs font-medium hover:bg-gray-50 transition-colors"
+            >
+              <LogOut className="w-4 h-4" /> Logout
+            </button>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="flex flex-col lg:flex-row gap-10">
+      {/* ACCOUNT SUMMARY */}
+      <section className="grid grid-cols-3 gap-3 md:gap-4 mb-6 md:mb-8">
+        <div className="rounded-xl border border-gray-200 bg-white p-3.5 md:p-5">
+          <p className="text-[10px] md:text-xs text-gray-500">Total Orders</p>
+          <p className="text-xl md:text-2xl font-semibold text-gray-900 mt-1">02</p>
+        </div>
+        <div className="rounded-xl border border-gray-200 bg-white p-3.5 md:p-5">
+          <p className="text-[10px] md:text-xs text-gray-500">Active Orders</p>
+          <p className="text-xl md:text-2xl font-semibold text-gray-900 mt-1">1</p>
+        </div>
+        <div className="rounded-xl border border-gray-200 bg-white p-3.5 md:p-5">
+          <p className="text-[10px] md:text-xs text-gray-500">Saved Items</p>
+          <p className="text-xl md:text-2xl font-semibold text-gray-900 mt-1">{wishlistIds.length}</p>
+        </div>
+      </section>
+
+      <div className="flex flex-col lg:flex-row gap-5 lg:gap-7">
         {/* SIDEBAR NAVIGATION */}
-        <aside className="w-full lg:w-72 flex-shrink-0">
-          <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm mb-6">
+        <aside className="w-full lg:w-64 flex-shrink-0">
+          <div className="bg-white border border-gray-200 rounded-xl p-4 md:p-5 shadow-sm mb-0">
             <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-gray-400 mb-5 border-l-2 border-brand-orange pl-3">
               Dashboard Options
             </h3>
-            <nav className="space-y-1">
+            <nav className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-1">
               {[
                 {
                   id: "orders",
@@ -442,49 +435,24 @@ export function UserDashboard({ initialTab }: { initialTab?: string }) {
               
               <button 
                 onClick={() => triggerToast("Logged out successfully! Redirecting...")}
-                className="w-full flex items-center gap-3 px-4 py-3.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-red-500 hover:bg-red-50/70 rounded-xl transition-all mt-4"
+                className="w-full flex items-center justify-center lg:justify-start gap-2 px-3 py-3 text-[11px] font-medium uppercase tracking-wide text-red-500 hover:bg-red-50/70 rounded-lg transition-all mt-2 lg:mt-3 col-span-2 sm:col-span-4 lg:col-span-1"
               >
                 <LogOut className="w-4 h-4" /> Logout
               </button>
             </nav>
           </div>
 
-          {/* LOYALTY PROGRESS CARD */}
-          <div className="bg-gradient-to-br from-gray-50 to-neutral-100 border border-gray-100 rounded-2xl p-6 shadow-sm">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-brand-orange/10 flex items-center justify-center text-brand-orange shrink-0">
-                <Award className="w-4.5 h-4.5" />
-              </div>
-              <div>
-                <h4 className="text-[12px] font-black uppercase tracking-wider text-gray-900">Tier Status</h4>
-                <p className="text-[10px] text-gray-500 font-semibold uppercase">Gold Membership Club</p>
-              </div>
-            </div>
-            
-            <p className="text-[11.5px] text-gray-600 font-medium leading-relaxed mb-4">
-              Earn <span className="font-bold text-gray-950">750 more points</span> to upgrade your status to <span className="font-extrabold text-brand-orange">PLATINUM CLUB</span> and unlock free worldwide logistics!
-            </p>
-
-            {/* Points Progress bar */}
-            <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden mb-2">
-              <div className="bg-brand-orange h-full rounded-full" style={{ width: "62.5%" }}></div>
-            </div>
-            <div className="flex justify-between items-center text-[10px] font-bold text-gray-500 font-mono">
-              <span>1250 PTS</span>
-              <span>2000 PTS (PLATINUM)</span>
-            </div>
-          </div>
         </aside>
 
         {/* CONTENT AREA */}
-        <div className="flex-1 bg-white border border-gray-100 rounded-3xl p-6 md:p-8 shadow-sm">
+        <div className="min-w-0 flex-1 bg-white border border-gray-200 rounded-xl p-4 sm:p-5 md:p-7 shadow-sm">
           
           {/* TAB 1: ORDER HISTORY */}
           {activeTab === "orders" && (
             <div>
-              <div className="flex justify-between items-center pb-5 border-b border-gray-100 mb-8">
+              <div className="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-gray-100 mb-5">
                 <div>
-                  <h2 className="font-black text-xl uppercase tracking-wider text-gray-900">
+                  <h2 className="font-semibold text-lg md:text-xl text-gray-900">
                     Order History
                   </h2>
                   <p className="text-[11.5px] text-gray-400 font-semibold uppercase mt-1">
@@ -509,8 +477,8 @@ export function UserDashboard({ initialTab }: { initialTab?: string }) {
                       className="border border-gray-100 rounded-2xl overflow-hidden hover:border-gray-200 hover:shadow-md transition-all duration-300"
                     >
                       {/* Order Info Bar */}
-                      <div className="bg-gray-50 px-6 py-5 border-b border-gray-100 flex flex-wrap justify-between items-center gap-4">
-                        <div className="flex items-center gap-6">
+                      <div className="bg-gray-50/70 px-4 sm:px-5 py-4 border-b border-gray-100 flex flex-wrap justify-between items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 min-w-0">
                           <div>
                             <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.15em] mb-1">
                               Order Reference
@@ -547,64 +515,22 @@ export function UserDashboard({ initialTab }: { initialTab?: string }) {
                         </div>
                       </div>
 
-                      {/* Order Status Timeline Tracker */}
-                      <div className="px-6 pt-6 pb-4 border-b border-gray-100/60 bg-white">
-                        <div className="flex justify-between items-center mb-5">
-                          <span className="text-[11px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
-                            Delivery Status:
-                            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${
-                              isTransit 
-                                ? "bg-amber-50 text-amber-600 border border-amber-200/50" 
-                                : "bg-green-50 text-green-600 border border-green-200/50"
-                            }`}>
-                              <span className={`w-1.5 h-1.5 rounded-full ${isTransit ? "bg-amber-500 animate-pulse" : "bg-green-500"}`} />
-                              {isTransit ? "In Transit (Dhaka-West)" : "Delivered Doorstep"}
-                            </span>
-                          </span>
-                          <span className="text-[11px] font-mono font-bold text-brand-orange">
-                            Est: {isTransit ? "June 29, 2026" : "Oct 15, 2023"}
-                          </span>
-                        </div>
-
-                        {/* Timeline Graphic */}
-                        <div className="relative py-4 max-w-xl mx-auto">
-                          <div className="absolute top-[28px] left-3 right-3 h-[3px] bg-gray-100 -z-0">
-                            <div 
-                              className="h-full bg-brand-orange transition-all duration-500" 
-                              style={{ width: isTransit ? "66%" : "100%" }}
-                            />
-                          </div>
-                          
-                          <div className="flex justify-between relative z-10">
-                            {[
-                              { label: "Placed", done: true },
-                              { label: "Packed", done: true },
-                              { label: "Shipped", done: isTransit || !isTransit },
-                              { label: "Out for Delivery", done: !isTransit },
-                              { label: "Delivered", done: !isTransit }
-                            ].map((step, idx) => (
-                              <div key={idx} className="flex flex-col items-center">
-                                <div className={`w-6 h-6 rounded-full flex items-center justify-center border-2 text-[10px] font-bold transition-all ${
-                                  step.done 
-                                    ? "bg-black border-black text-white" 
-                                    : "bg-white border-gray-200 text-gray-400"
-                                }`}>
-                                  {step.done ? <Check className="w-3 h-3 stroke-[2.5]" /> : idx + 1}
-                                </div>
-                                <span className={`text-[9px] font-black uppercase tracking-wide mt-2 text-center max-w-[80px] ${
-                                  step.done ? "text-gray-900 font-black" : "text-gray-400"
-                                }`}>
-                                  {step.label}
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
+                      {/* Compact delivery status */}
+                      <div className="px-4 sm:px-5 py-3 border-b border-gray-100 flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs text-gray-500">Delivery status</span>
+                        <span className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-medium ${
+                          isTransit
+                            ? "bg-amber-50 text-amber-700 border border-amber-200"
+                            : "bg-green-50 text-green-700 border border-green-200"
+                        }`}>
+                          <span className={`w-1.5 h-1.5 rounded-full ${isTransit ? "bg-amber-500" : "bg-green-500"}`} />
+                          {isTransit ? "In Transit" : "Delivered"}
+                        </span>
                       </div>
 
                       {/* Item Details */}
-                      <div className="p-6 bg-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
-                        <div className="flex gap-4">
+                      <div className="p-4 sm:p-5 bg-white flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <div className="flex gap-3 min-w-0">
                           <div className="w-16 h-20 bg-gray-50 border border-gray-100 overflow-hidden flex-shrink-0 rounded-lg">
                             <img
                               src={targetProduct.images[0]}
@@ -612,7 +538,7 @@ export function UserDashboard({ initialTab }: { initialTab?: string }) {
                               className="w-full h-full object-cover"
                             />
                           </div>
-                          <div className="flex flex-col justify-center">
+                          <div className="flex flex-col justify-center min-w-0">
                             <p className="font-bold text-[13px] text-gray-900 uppercase hover:text-brand-orange transition-colors cursor-pointer leading-tight mb-1">
                               {targetProduct.name}
                             </p>
@@ -625,16 +551,16 @@ export function UserDashboard({ initialTab }: { initialTab?: string }) {
                           </div>
                         </div>
 
-                        <div className="flex sm:flex-col gap-3 w-full sm:w-auto">
+                        <div className="flex flex-col xs:flex-row sm:flex-col gap-2 w-full sm:w-auto sm:min-w-[148px]">
                           <Link 
                             to={`/track-order?id=${orderNo}`}
-                            className="flex-1 sm:flex-initial text-center px-4 py-2.5 bg-black hover:bg-brand-orange text-white text-[10px] font-bold uppercase tracking-widest rounded-lg transition-colors whitespace-nowrap"
+                            className="flex-1 text-center px-3 py-2.5 bg-black hover:bg-brand-orange text-white text-xs font-medium rounded-lg transition-colors"
                           >
                             Live Tracking
                           </Link>
                           <Link 
                             to={`/product/${targetProduct.id}`}
-                            className="flex-1 sm:flex-initial text-center px-4 py-2.5 bg-white border border-gray-200 hover:border-black text-gray-700 hover:text-black text-[10px] font-bold uppercase tracking-widest rounded-lg transition-colors whitespace-nowrap"
+                            className="flex-1 text-center px-3 py-2.5 bg-white border border-gray-200 hover:border-black text-gray-700 hover:text-black text-xs font-medium rounded-lg transition-colors"
                           >
                             Order Again
                           </Link>
