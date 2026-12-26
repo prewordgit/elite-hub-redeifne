@@ -331,20 +331,20 @@ export function UserDashboard({ initialTab }: { initialTab?: string }) {
               <p className="text-xs text-gray-400 mt-1">Member since October 2023</p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+          <div className="flex w-full sm:w-auto flex-col min-[400px]:flex-row items-stretch min-[400px]:items-center justify-center sm:justify-end gap-3">
             <button
               onClick={() => {
                 setActiveTab("profile");
                 setIsEditingProfile(true);
                 setIsAddingAddress(false);
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-black text-white px-4 py-2.5 text-xs font-medium hover:bg-neutral-800 transition-colors"
+              className="inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-2 rounded-lg bg-black text-white px-5 py-3 text-xs font-medium whitespace-nowrap hover:bg-neutral-800 transition-colors"
             >
               <Edit3 className="w-4 h-4" /> Edit Profile
             </button>
             <button
               onClick={() => triggerToast("Logged out successfully! Redirecting...")}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 text-gray-700 px-4 py-2.5 text-xs font-medium hover:bg-gray-50 transition-colors"
+              className="inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-2 rounded-lg border border-gray-200 text-gray-700 px-5 py-3 text-xs font-medium whitespace-nowrap hover:bg-gray-50 transition-colors"
             >
               <LogOut className="w-4 h-4" /> Logout
             </button>
@@ -375,7 +375,7 @@ export function UserDashboard({ initialTab }: { initialTab?: string }) {
             <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-gray-400 mb-5 border-l-2 border-brand-orange pl-3">
               Dashboard Options
             </h3>
-            <nav className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-1">
+            <nav className="grid grid-cols-1 gap-1">
               {[
                 {
                   id: "orders",
@@ -410,17 +410,17 @@ export function UserDashboard({ initialTab }: { initialTab?: string }) {
                       setIsEditingProfile(false);
                       setIsAddingAddress(false);
                     }}
-                    className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-[11px] font-extrabold uppercase tracking-[0.18em] transition-all ${
+                    className={`w-full min-h-[52px] flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl text-[11px] font-extrabold uppercase tracking-[0.12em] whitespace-nowrap transition-all ${
                       isActive
                         ? "bg-black text-white shadow-md shadow-neutral-950/10"
                         : "text-gray-500 hover:bg-gray-50 hover:text-black"
                     }`}
                   >
-                    <span className="flex items-center gap-3">
+                    <span className="flex min-w-0 items-center gap-3 whitespace-nowrap">
                       {tab.icon} {tab.label}
                     </span>
                     {tab.badge && (
-                      <span className={`text-[9px] px-2 py-0.5 rounded-full font-bold ${
+                      <span className={`shrink-0 text-[9px] px-2 py-0.5 rounded-full font-bold ${
                         isActive ? "bg-brand-orange text-white" : "bg-gray-100 text-gray-600"
                       }`}>
                         {tab.badge}
@@ -429,13 +429,7 @@ export function UserDashboard({ initialTab }: { initialTab?: string }) {
                   </button>
                 );
               })}
-              
-              <button 
-                onClick={() => triggerToast("Logged out successfully! Redirecting...")}
-                className="w-full flex items-center justify-center lg:justify-start gap-2 px-3 py-3 text-[11px] font-medium uppercase tracking-wide text-red-500 hover:bg-red-50/70 rounded-lg transition-all mt-2 lg:mt-3 col-span-2 sm:col-span-4 lg:col-span-1"
-              >
-                <LogOut className="w-4 h-4" /> Logout
-              </button>
+
             </nav>
           </div>
 
