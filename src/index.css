@@ -79,7 +79,6 @@
 .cart-row img { display: block; }
 .cart-summary { box-shadow: none; }
 .cart-summary a { text-decoration: none; }
-.home-page .home-hero h1 { letter-spacing: -.055em; }
 .home-page .home-collection h2 { letter-spacing: -.035em; }
 .home-page .home-collection .group > div:first-child { border-radius: 14px; background: var(--elite-surface); }
 .home-page .home-collection .group > div:first-child img { transition: transform .45s ease; }
