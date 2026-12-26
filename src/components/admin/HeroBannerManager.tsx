@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import { ArrowDown, ArrowUp, Image as ImageIcon, Pencil, Plus, Trash2, X } from "lucide-react";
-import { DEFAULT_HERO_BANNERS, getHeroBanners, saveHeroBanners, type HeroBanner } from "../../data/heroBanners";
+import { getHeroBanners, saveHeroBanners, type HeroBanner } from "../../data/heroBanners";
 
 const emptyBanner = (): Omit<HeroBanner, "id" | "order"> => ({
   title: "",
@@ -31,7 +32,7 @@ export function HeroBannerManager() {
     setEditingId(null);
   };
 
-  const saveBanner = (event: React.FormEvent<HTMLFormElement>) => {
+  const saveBanner = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!form.title.trim() || !form.desktopImage.trim() || !form.buttonLink.trim()) {
       setMessage("Please add a title, desktop image URL and button link.");
