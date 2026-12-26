@@ -415,18 +415,18 @@ p, li, dt, dd, blockquote, label, small,
 
 /* Homepage editorial vertical rhythm — spacing only */
 .home-page > section:first-of-type {
-  min-height: clamp(520px, 68vh, 720px);
-  height: min(76vh, 760px);
-  padding-block: clamp(56px, 7vw, 88px);
+  min-height: clamp(500px, 62vh, 680px);
+  height: min(68vh, 720px);
+  padding-block: clamp(40px, 5vw, 64px);
 }
 
 #visual-catalogue {
-  padding-top: clamp(64px, 6vw, 88px);
-  padding-bottom: clamp(64px, 6vw, 88px);
+  padding-top: clamp(32px, 3.5vw, 48px);
+  padding-bottom: clamp(32px, 3.5vw, 48px);
 }
 
 #visual-catalogue > div:first-child {
-  margin-bottom: clamp(28px, 3vw, 40px);
+  margin-bottom: clamp(20px, 2vw, 28px);
 }
 
 .home-page .home-collection {
@@ -468,19 +468,19 @@ p, li, dt, dd, blockquote, label, small,
 
 @media (max-width: 767px) {
   .home-page > section:first-of-type {
-    min-height: 500px;
-    height: 68svh;
-    max-height: 620px;
-    padding-block: 48px;
+    min-height: 460px;
+    height: 64svh;
+    max-height: 560px;
+    padding-block: 36px;
   }
 
   #visual-catalogue {
-    padding-top: 48px;
-    padding-bottom: 48px;
+    padding-top: 28px;
+    padding-bottom: 32px;
   }
 
   #visual-catalogue > div:first-child {
-    margin-bottom: 28px;
+    margin-bottom: 20px;
   }
 
   .home-page .home-collection {
