@@ -5,7 +5,7 @@ import { MOCK_PRODUCTS } from "../data/mockData";
 import { ProductCard } from "../components/ui/ProductCard";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import heroBg from "../assets/images/regenerated_image_1779280886569.jpg";
+import { HeroCarousel } from "../components/home/HeroCarousel";
 import { useLanguage } from "../context/LanguageContext";
 import {
   AnimateFade,
@@ -46,29 +46,7 @@ export function Home() {
         <meta name="description" content="Dhaka streetwear for everyday rotation. Shop T-shirts, hoodies, bottoms and more from Elite Hub." />
       </Helmet>
 
-      <section className="eh-hero">
-        <div className="eh-hero-copy">
-          <AnimateSlideUp delay={0.1}>
-            <div className="eh-hero-copy-inner">
-              <h1>{bn ? <>আপনার এলিট স্টাইল<br />নতুনভাবে সাজান।</> : <>MADE FOR THE<br />EVERYDAY.</>}</h1>
-              <p>{bn ? "প্রতিদিনের আরাম ও আত্মবিশ্বাসের জন্য প্রিমিয়াম স্ট্রিটওয়্যার।" : "Dhaka streetwear. Easy fits for every day."}</p>
-              <Link to="/search?category=New" className="eh-primary-button">
-                {bn ? "নতুন কালেকশন দেখুন" : "Shop new arrivals"}
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </AnimateSlideUp>
-        </div>
-        <div className="eh-hero-image">
-          <motion.img
-            initial={{ scale: 1.06 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            src={heroBg}
-            alt="Elite Hub premium streetwear"
-          />
-        </div>
-      </section>
+      <HeroCarousel />
 
       <nav className="eh-category-bar" aria-label="Shop categories">
         {[
