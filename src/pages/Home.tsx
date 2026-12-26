@@ -45,7 +45,7 @@ export function Home() {
         <meta name="description" content="Elite Hub is Bangladesh's premium streetwear brand, bridging urban aesthetics with premium comfort and quality. Shop the latest collection of T-shirts, hoodies, and more." />
       </Helmet>
       {/* Hero Section */}
-      <section className="relative h-[80vh] min-h-[600px] bg-gray-100 flex items-center overflow-hidden">
+      <section className="relative h-[68vh] min-h-[520px] max-h-[720px] bg-gray-100 flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <motion.img
             initial={{ scale: 1.12 }}
@@ -87,7 +87,7 @@ export function Home() {
       </section>
 
       {/* Categories Banner */}
-      <section className="border-b border-slate-100 bg-white py-5 md:py-6">
+      <section className="border-b border-slate-100 bg-white py-3 md:py-4">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="flex flex-nowrap items-center justify-center font-bold text-[9px] sm:text-[10px] md:text-[11px] uppercase tracking-widest gap-x-2 sm:gap-x-4 md:gap-x-8 text-gray-500 overflow-hidden">
             <Link
@@ -125,7 +125,7 @@ export function Home() {
       <VisualCatalogue />
 
       {/* Featured Collection */}
-      <section className="home-collection pt-12 md:pt-16 pb-14 md:pb-20 max-w-7xl mx-auto px-4 md:px-8">
+      <section className="home-collection pt-10 md:pt-12 pb-12 md:pb-14 max-w-7xl mx-auto px-4 md:px-8">
         <div className="flex justify-between items-end mb-8 md:mb-10 border-b border-gray-100 pb-4">
           <div>
             <h2 className="text-3xl font-black uppercase tracking-wider">
@@ -162,7 +162,7 @@ export function Home() {
       </section>
 
       {/* Promotional Banner */}
-      <section className="home-promo pt-8 md:pt-12 pb-14 md:pb-20 px-4 md:px-8 max-w-7xl mx-auto w-full">
+      <section className="home-promo pt-8 md:pt-10 pb-12 md:pb-14 px-4 md:px-8 max-w-7xl mx-auto w-full">
         <AnimateFade className="relative bg-[#0d0d0d] rounded-3xl text-white overflow-hidden flex flex-col items-center justify-center text-center py-14 px-6 md:py-20 md:px-12 border border-gray-800">
           <span className="bg-brand-orange/10 border border-brand-orange/20 text-brand-orange inline-block px-4 py-1.5 rounded-full font-bold uppercase tracking-widest text-[10px] mb-5 w-fit mx-auto">
             Limited Time Offer
@@ -212,7 +212,7 @@ export function Home() {
       </section>
 
       {/* Best Sellers */}
-      <section className="home-collection pt-12 md:pt-16 pb-20 md:pb-24 max-w-7xl mx-auto px-4 md:px-8">
+      <section className="home-collection pt-10 md:pt-12 pb-14 md:pb-16 max-w-7xl mx-auto px-4 md:px-8">
         <div className="flex justify-between items-end mb-8 md:mb-10 border-b border-gray-100 pb-4">
           <div>
             <h2 className="text-3xl font-black uppercase tracking-wider">
