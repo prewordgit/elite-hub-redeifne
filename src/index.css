@@ -478,3 +478,27 @@ p, li, dt, dd, blockquote, label, small,
     gap: 10px;
   }
 }
+
+
+/* Promo section color correction */
+.eh-promo-section {
+  background: #ffffff;
+}
+.eh-promo-card {
+  border: 0;
+  background: #1a1a1a;
+  box-shadow: none;
+}
+.eh-promo-card h2 {
+  color: #ffffff;
+}
+.eh-promo-card p {
+  color: #d1d5db;
+}
+.eh-promo-button {
+  background: #f4941c;
+  color: #1a1a1a;
+}
+.eh-promo-button:hover {
+  background: #e88710;
+}
