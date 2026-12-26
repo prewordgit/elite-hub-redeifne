@@ -56,3 +56,51 @@
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+
+/* Elite Hub reference-led storefront refresh */
+:root {
+  --elite-surface: #f1f5f9;
+  --elite-line: #e2e8f0;
+  --elite-muted: #64748b;
+}
+.product-detail-page, .cart-page, .home-page { color: #171717; }
+.product-detail-container, .cart-page { max-width: 1240px; }
+.product-breadcrumb a { text-decoration: none; }
+.product-main-image { background: var(--elite-surface); }
+.product-main-image img, .product-thumbnails img { mix-blend-mode: multiply; }
+.product-thumbnails button { min-width: 0; border-radius: 12px; background: var(--elite-surface); }
+.product-info { max-width: 560px; }
+.product-info h1 { letter-spacing: -0.035em; }
+.product-quantity, .cart-quantity { background: var(--elite-surface); }
+.product-quantity button, .cart-quantity button { border-radius: 9999px; transition: background-color .2s ease; }
+.product-quantity button:hover, .cart-quantity button:hover { background: #e2e8f0; }
+.cart-row:last-child { border-bottom: 0; }
+.cart-row img { display: block; }
+.cart-summary { box-shadow: none; }
+.cart-summary a { text-decoration: none; }
+.home-page .home-hero h1 { letter-spacing: -.055em; }
+.home-page .home-collection h2 { letter-spacing: -.035em; }
+.home-page .home-collection .group > div:first-child { border-radius: 14px; background: var(--elite-surface); }
+.home-page .home-collection .group > div:first-child img { transition: transform .45s ease; }
+.home-page .home-collection .group:hover > div:first-child img { transform: scale(1.035); }
+.home-page .home-promo > div { border-radius: 28px; }
+.site-header { box-shadow: none; }
+.site-header .site-logo { z-index: 2; }
+.site-header .header-search input { border-radius: 9999px; }
+@media (max-width: 1279px) {
+  .site-header nav { margin-left: 0; }
+  .site-header .site-logo { position: static; transform: none; }
+}
+@media (max-width: 1023px) {
+  .product-detail-container { padding-top: 24px; }
+  .product-info { max-width: none; }
+}
+@media (max-width: 639px) {
+  .product-detail-page .product-detail-container, .cart-page { padding-left: 16px; padding-right: 16px; }
+  .product-thumbnails { gap: 8px; }
+  .product-thumbnails button { border-radius: 9px; }
+  .cart-row { grid-template-columns: 88px minmax(0, 1fr); column-gap: 14px; }
+  .cart-row > a { width: 88px; }
+  .cart-summary { border-radius: 22px; }
+}
