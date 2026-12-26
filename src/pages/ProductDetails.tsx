@@ -416,7 +416,7 @@ export function ProductDetails() {
                     )}
                   </div>
                 )}
-                <div className="flex flex-col sm:flex-row gap-3 mb-6">
+                <div className="product-cta-row flex flex-col sm:flex-row gap-3 mb-6">
                   {/* Quantity */}
                   <div className="product-quantity flex items-center border-0 bg-slate-100 rounded-full min-w-[120px] h-[44px]">
                     <button
