@@ -101,16 +101,7 @@ export function ProductCard({ product }: { product: Product; key?: React.Key }) 
         <div
           className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none flex items-end justify-center pb-4 gap-2 px-4"
         >
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={handleQuickAdd}
-            disabled={!product.inStock}
-            className="flex-1 max-w-xs py-2 px-3 rounded-md bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed pointer-events-auto"
-          >
-            <ShoppingCart className="inline h-4 w-4 mr-1" />
-            Add to Cart
-          </motion.button>
+
 
           <motion.button
             whileHover={{ scale: 1.1 }}
