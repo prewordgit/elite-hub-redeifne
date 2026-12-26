@@ -35,7 +35,7 @@ export function Navbar() {
           </span>
           <button
             onClick={() => setIsMobileMenuOpen(false)}
-            className="text-gray-400 hover:text-black p-1.5 hover:bg-gray-50 rounded-lg transition-all"
+            className="text-gray-600 hover:text-black p-1.5 hover:bg-gray-50 rounded-lg transition-all"
           >
             <X className="w-5 h-5" />
           </button>
@@ -46,7 +46,7 @@ export function Navbar() {
             <input
               type="text"
               placeholder={t("search_placeholder")}
-              className="w-full bg-gray-50 border border-gray-100 text-[13px] py-3.5 pl-4 pr-11 rounded-xl focus:outline-none focus:ring-1 focus:ring-brand-orange focus:border-brand-orange transition-all placeholder-gray-400 font-medium"
+              className="w-full bg-gray-50 border border-gray-100 text-[13px] py-3.5 pl-4 pr-11 rounded-xl focus:outline-none focus:ring-1 focus:ring-brand-orange focus:border-brand-orange transition-all placeholder-gray-600 font-medium"
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
                   if (e.currentTarget.value.trim()) {
@@ -61,14 +61,14 @@ export function Navbar() {
                 }
               }}
             />
-            <Search className="w-4 h-4 absolute right-4 text-gray-400 pointer-events-none" />
+            <Search className="w-4 h-4 absolute right-4 text-gray-600 pointer-events-none" />
           </div>
 
           <section>
-            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-4 border-l-2 border-brand-orange pl-2">
+            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600 mb-4 border-l-2 border-brand-orange pl-2">
               Categories
             </h3>
-            <ul className="space-y-3 text-[13px] font-semibold text-gray-600">
+            <ul className="space-y-3 text-[13px] font-semibold text-[#1A1A1A]">
               <li>
                 <Link
                   to="/search"
@@ -96,24 +96,24 @@ export function Navbar() {
             <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-4 border-l-2 border-brand-orange pl-2">
               Account
             </h3>
-            <ul className="space-y-4">
+            <ul className="space-y-4 text-[#1A1A1A]">
               <li>
                 <Link
                   to="/login"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 text-[13px] font-semibold text-gray-600 hover:text-brand-orange transition-colors py-1"
+                  className="flex items-center gap-2.5 text-[13px] font-semibold text-[#1A1A1A] hover:text-brand-orange transition-colors py-1"
                 >
-                  <User className="w-4 h-4 text-gray-400" /> {t("sign_in")}
+                  <User className="w-4 h-4 text-gray-600" /> {t("sign_in")}
                 </Link>
               </li>
               <li className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-wider text-gray-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-gray-600">
                   Language / ভাষা
                 </span>
                 <div className="flex gap-1.5">
                   <button
                     onClick={() => setLanguage("en")}
-                    className={`text-[10px] font-bold px-3 py-1.5 rounded-lg transition-all ${language === "en" ? "bg-black text-white shadow-sm" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}
+                    className={`text-[10px] font-bold px-3 py-1.5 rounded-lg transition-all ${language === "en" ? "bg-black text-white shadow-sm" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}
                   >
                     EN
                   </button>
