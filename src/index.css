@@ -371,3 +371,13 @@ p, li, dt, dd, blockquote, label, small,
   .site-header .site-logo { position: absolute; left: 16px; }
   .site-header > div { min-height: 56px; }
 }
+
+@media (max-width: 767px) {
+  .site-header > div > div:first-child .md\:hidden {
+    position: absolute;
+    right: 104px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+}
