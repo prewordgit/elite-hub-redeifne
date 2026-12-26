@@ -70,15 +70,15 @@ export function VisualCatalogue() {
   };
 
   return (
-    <section id="visual-catalogue" className="pt-12 md:pt-16 pb-10 md:pb-12 px-4 md:px-8 max-w-7xl mx-auto w-full font-sans select-none">
+    <section id="visual-catalogue" className="pt-8 md:pt-10 pb-8 md:pb-10 px-4 md:px-8 max-w-7xl mx-auto w-full font-sans select-none">
       {/* HEADER */}
-      <div className="flex flex-col items-center text-center mb-10 md:mb-12">
+      <div className="flex flex-col items-center text-center mb-6 md:mb-8">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="inline-block px-4 py-1.5 rounded-full border border-brand-orange/20 bg-brand-orange/[0.04] text-brand-orange text-[9px] md:text-[10px] font-black uppercase tracking-[0.25em] mb-4 shadow-sm"
+          className="inline-block px-4 py-1.5 rounded-full border border-brand-orange/20 bg-brand-orange/[0.04] text-brand-orange text-[9px] md:text-[10px] font-black uppercase tracking-[0.25em] mb-2 shadow-sm"
         >
           {content.badge}
         </motion.div>
@@ -88,7 +88,7 @@ export function VisualCatalogue() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-gray-900 uppercase mb-4"
+          className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-gray-900 uppercase mb-2"
         >
           {content.title}
         </motion.h2>
@@ -98,14 +98,14 @@ export function VisualCatalogue() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="max-w-2xl text-[11px] md:text-[12px] font-black text-gray-400 uppercase tracking-[0.16em] leading-relaxed px-4"
+          className="max-w-2xl text-[11px] md:text-[12px] font-black text-gray-400 uppercase tracking-[0.08em] leading-relaxed px-4"
         >
           {content.subtitle}
         </motion.p>
       </div>
 
       {/* ASYMMETRICAL GRID LAYOUT */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-5">
         {content.cards.map((card, i) => (
           <motion.div
             key={card.id}
