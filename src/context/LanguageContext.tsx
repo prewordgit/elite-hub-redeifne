@@ -15,7 +15,7 @@ export const TRANSLATIONS = {
     member_exclusive: "Member Exclusive",
     join_club: "Join the Club",
     discount_text: "Get 15% OFF your first order",
-    announcement: "Free Shipping on orders above 2500 BDT • Delivery within 48 Hours",
+    announcement: "Free delivery on orders over BDT 2,500 • Nationwide delivery",
     
     // Home Page
     hero_title: "Wear The Confidence.",
@@ -27,11 +27,11 @@ export const TRANSLATIONS = {
     add_to_cart: "Add to Cart",
     
     // Footer
-    about_desc: "Elite Hub is Bangladesh's premium streetwear brand, bridging urban aesthetics with premium comfort and quality.",
+    about_desc: "Dhaka streetwear for everyday rotation. Made to wear on repeat.",
     footer_shop: "Shop",
     footer_support: "Support",
     footer_newsletter: "Newsletter",
-    newsletter_desc: "Subscribe to receive early access to new drops, sales, and events.",
+    newsletter_desc: "Get updates on new drops, restocks and offers.",
     newsletter_placeholder: "Enter your email",
     subscribe_btn: "Subscribe",
     rights_reserved: "© 2026 ELITE HUB. All rights reserved.",
@@ -126,7 +126,7 @@ export const TRANSLATIONS = {
     member_exclusive: "মেম্বার এক্সক্লুসিভ",
     join_club: "ক্লাবে যোগ দিন",
     discount_text: "আপনার প্রথম অর্ডারে ১৫% ছাড় পান",
-    announcement: "২৫০০ টাকার বেশি অর্ডারে ফ্রি ডেলিভারি • ৪৮ ঘণ্টার মধ্যে ডেলিভারি",
+    announcement: "২,৫০০ টাকার বেশি অর্ডারে ফ্রি ডেলিভারি • সারা বাংলাদেশে ডেলিভারি",
     
     // Home Page
     hero_title: "আত্মবিশ্বাসের সাথে সাজুন।",
@@ -138,11 +138,11 @@ export const TRANSLATIONS = {
     add_to_cart: "কার্টে যোগ করুন",
     
     // Footer
-    about_desc: "এলিট হাব বাংলাদেশের একটি প্রিমিয়াম স্ট্রিটওয়্যার ব্র্যান্ড, যা আরবান নান্দনিকতার সাথে প্রিমিয়াম কমফোর্ট ও গুণমানকে যুক্ত করে।",
+    about_desc: "ঢাকার স্ট্রিটওয়্যার, প্রতিদিনের পরার জন্য।",
     footer_shop: "শপ",
     footer_support: "সাপোর্ট",
     footer_newsletter: "নিউজলেটার",
-    newsletter_desc: "নতুন প্রোডাক্ট রিলিজ, সেল এবং ইভেন্টের তথ্য সবার আগে পেতে সাবস্ক্রাইব করুন।",
+    newsletter_desc: "নতুন ড্রপ, রিস্টক ও অফারের আপডেট পান।",
     newsletter_placeholder: "আপনার ইমেল লিখুন",
     subscribe_btn: "সাবস্ক্রাইব",
     rights_reserved: "© ২০২৬ এলিট হাব। সর্বস্বত্ব সংরক্ষিত।",
