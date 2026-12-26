@@ -227,22 +227,27 @@ export function ProductDetails() {
   };
 
   return (
-    <main className="flex-grow bg-white text-[#1a1a1a]">
+    <main className="product-detail-page flex-grow bg-white text-[#1a1a1a]">
       <Helmet>
         <title>{product.name} | Elite Hub</title>
         <meta name="description" content={`Buy ${product.name} at Elite Hub. Explore our premium collection of streetwear.`} />
       </Helmet>
-      <div className="max-w-7xl mx-auto px-6 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-24">
+      <div className="product-detail-container max-w-7xl mx-auto px-4 sm:px-6 py-8 lg:py-10">
+        <nav aria-label="Breadcrumb" className="product-breadcrumb flex items-center gap-2 text-sm text-slate-400 mb-7">
+          <Link to="/" className="hover:text-slate-900 transition-colors">Home</Link>
+          <ChevronRight className="w-4 h-4" />
+          <span className="text-slate-600">Product Detail</span>
+        </nav>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-start mb-20">
           {/* Left Column: Image Gallery */}
-          <div className="flex flex-col md:flex-row gap-4 items-start w-full">
+          <div className="product-gallery flex flex-col gap-4 items-start w-full">
             {/* Thumbnails */}
-            <div className="flex md:flex-col gap-3 overflow-x-auto w-full md:w-20 shrink-0 no-scrollbar order-2 md:order-1">
+            <div className="product-thumbnails grid grid-cols-4 gap-3 overflow-x-auto w-full shrink-0 no-scrollbar order-2">
               {product.images.map((img, i) => (
                 <button
                   key={i}
                   onClick={() => setMainImage(img)}
-                  className={`w-20 shrink-0 md:w-full aspect-[3/4] bg-gray-50 overflow-hidden border transition-all ${mainImage === img ? "border-gray-800" : "border-transparent opacity-70 hover:opacity-100"}`}
+                  className={`w-full aspect-square rounded-xl bg-slate-100 overflow-hidden border transition-all ${mainImage === img ? "border-slate-900" : "border-transparent opacity-75 hover:opacity-100"}`}
                 >
                   <img
                     src={img}
@@ -259,7 +264,7 @@ export function ProductDetails() {
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
               onClick={() => setIsModalOpen(true)}
-              className="w-full flex-1 bg-gray-50 overflow-hidden aspect-[3/4] cursor-zoom-in relative order-1 md:order-2 group ring-1 ring-black/5 rounded-lg select-none"
+              className="product-main-image w-full flex-1 bg-slate-100 overflow-hidden aspect-[4/5] sm:aspect-square cursor-zoom-in relative order-1 group rounded-2xl select-none"
             >
               <motion.img
                 initial={{ opacity: 0 }}
@@ -281,8 +286,9 @@ export function ProductDetails() {
           </div>
 
           {/* Right Column: Fabrilife-Style Buy Box */}
-          <div className="flex flex-col justify-start w-full md:pl-4 lg:pl-12">
-            <h1 className="text-2xl lg:text-[28px] font-bold mb-6 leading-tight text-[#1a1a1a]">
+          <div className="product-info flex flex-col justify-start w-full lg:pl-2">
+            <span className="inline-flex w-fit items-center rounded-full border border-slate-200 px-4 py-1.5 text-xs font-medium text-slate-600 mb-4">{product.category}</span>
+            <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-semibold mb-4 leading-tight tracking-tight text-[#1a1a1a]">
               {product.name}
             </h1>
 
@@ -329,10 +335,10 @@ export function ProductDetails() {
                       <button
                         key={size}
                         onClick={() => handleSizeSelect(size)}
-                        className={`min-w-[55px] h-[38px] px-3 flex flex-col items-center justify-center text-[13px] transition-all relative ${
+                        className={`min-w-[55px] h-[40px] px-4 rounded-full flex flex-col items-center justify-center text-[13px] transition-all relative ${
                           isSelected
                             ? "border border-black bg-black text-white font-semibold cursor-pointer"
-                            : "border border-gray-300 bg-white text-gray-600 hover:border-gray-400 cursor-pointer"
+                            : "border border-transparent bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer"
                         }`}
                       >
                         <span className="font-semibold">{size}</span>
@@ -372,7 +378,7 @@ export function ProductDetails() {
                           setSelectedColor(color);
                           setError(null);
                         }}
-                        className={`px-5 h-[38px] text-[13px] font-medium capitalize transition-all relative flex flex-col items-center justify-center ${
+                        className={`px-5 h-[40px] rounded-full text-[13px] font-medium capitalize transition-all relative flex flex-col items-center justify-center ${
                           isSelected
                             ? "border border-black bg-black text-white font-semibold cursor-pointer"
                             : "border border-gray-300 bg-white text-gray-600 hover:border-gray-400 cursor-pointer"
@@ -410,9 +416,9 @@ export function ProductDetails() {
                     )}
                   </div>
                 )}
-                <div className="flex gap-4 mb-6">
+                <div className="flex flex-col sm:flex-row gap-3 mb-6">
                   {/* Quantity */}
-                  <div className="flex items-center border border-gray-300 bg-white min-w-[120px] h-[40px]">
+                  <div className="product-quantity flex items-center border-0 bg-slate-100 rounded-full min-w-[120px] h-[44px]">
                     <button
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                       className="w-10 h-full flex items-center justify-center text-xl font-bold hover:bg-gray-50"
@@ -434,11 +440,11 @@ export function ProductDetails() {
                   <button
                     onClick={handleAddToCart}
                     disabled={isButtonDisabled && selectedSize !== ""}
-                    className={`flex-1 flex items-center justify-center h-[40px] text-[14px] font-bold transition-all rounded-[3px] ${
+                    className={`flex-1 flex items-center justify-center h-[44px] text-[14px] font-semibold transition-all rounded-full ${
                       !isButtonDisabled
-                        ? "bg-black text-white hover:bg-gray-900 cursor-pointer shadow-sm"
+                        ? "bg-black text-white hover:bg-slate-800 cursor-pointer"
                         : selectedSize === ""
-                          ? "bg-brand-orange text-white hover:bg-brand-orange/90 cursor-pointer animate-pulse"
+                          ? "bg-slate-100 text-slate-800 hover:bg-slate-200 cursor-pointer"
                           : "bg-gray-200 text-gray-400 cursor-not-allowed border border-gray-300"
                     }`}
                   >
@@ -451,7 +457,7 @@ export function ProductDetails() {
                   </button>
                 </div>
 
-                <div className="mt-6 border border-gray-200 rounded-[4px] p-4 bg-white shadow-sm">
+                <div className="mt-6 border border-slate-200 rounded-2xl p-5 bg-white shadow-none">
                   <h4 className="text-[13px] font-semibold text-[#1a1a1a] mb-3 flex items-center gap-2">
                     <span className="text-green-600">✔</span> Easy Returns &
                     Exchange
@@ -480,7 +486,7 @@ export function ProductDetails() {
               </div>
 
               {/* Product Details Text */}
-              <div className="border-t border-gray-200 mt-8 pt-6">
+              <div className="border-t border-slate-200 mt-8 pt-7">
                 <p className="text-[13px] text-gray-600 leading-relaxed mb-6">
                   The stretchable jeans' casual style is emphasized by the
                   genuine garment-washed effects and whiskering. Due to the
@@ -509,7 +515,7 @@ export function ProductDetails() {
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <section className="pt-16 border-t border-gray-200">
+          <section className="pt-16 border-t border-slate-200">
             <h2 className="text-xl font-medium mb-8 text-[#1a1a1a]">
               Frequently Bought Together
             </h2>
@@ -523,7 +529,7 @@ export function ProductDetails() {
 
         {/* You may also like Slider Carousel */}
         {otherProducts.length > 0 && (
-          <section className="pt-16 mt-16 border-t border-gray-200">
+          <section className="pt-16 mt-16 border-t border-slate-200">
             <div className="flex justify-between items-center mb-8">
               <h2 className="text-xl font-medium text-[#1a1a1a]">
                 You May Also Like
