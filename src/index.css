@@ -282,7 +282,7 @@ p, li, dt, dd, blockquote, label, small,
 .eh-hero { display: grid; grid-template-columns: minmax(0, 43.06%) minmax(0, 56.94%); min-height: 640px; background: #111; }
 .eh-hero-copy { display: flex; align-items: center; padding: 64px clamp(32px, 5.56vw, 80px); color: #fff; }
 .eh-hero-copy-inner { max-width: 460px; }
-.eh-hero h1 { margin: 0 0 24px; color: #fff; font: 700 clamp(42px, 4.45vw, var(--eh-text-hero))/.1 var(--eh-font-display); line-height: 1.125; letter-spacing: -.035em; }
+.eh-hero h1 { margin: 0 0 24px; color: #fff; font: 700 clamp(42px, 4.45vw, var(--eh-text-hero))/1.125 var(--eh-font-display); line-height: 1.125; letter-spacing: -.035em; }
 .eh-hero p { max-width: 420px; margin: 0 0 32px; color: var(--eh-color-muted-light); font: 400 17px/24px var(--eh-font-body); }
 .eh-hero-image { min-height: 640px; overflow: hidden; background: var(--eh-color-tile); }
 .eh-hero-image img { display: block; width: 100%; height: 100%; min-height: 640px; object-fit: cover; }
@@ -355,3 +355,19 @@ p, li, dt, dd, blockquote, label, small,
 .eh-product-add-button:hover { background:var(--eh-color-ink); color:#fff; }
 .eh-product-add-button:disabled { opacity:.45; cursor:not-allowed; }
 .eh-product-photo { border-radius:var(--eh-radius-card); background:var(--eh-color-surface); }
+
+/* Figma header alignment; preserve existing navigation/search controls */
+.site-header .site-logo { position: static; transform: none; flex: 0 0 auto; }
+.site-header > div > div:first-child { flex: 0 0 auto; }
+.site-header nav { display: none; }
+.site-header .header-search { display: flex; width: min(36vw, 520px); margin-inline: auto; }
+.site-header > div { justify-content: space-between; gap: 24px; }
+.site-header .header-search input { height: 48px; padding-block: 12px; background: var(--eh-color-surface); border: 1px solid transparent; }
+.site-header .header-search input:focus { border-color: var(--eh-color-line); }
+@media (max-width: 1279px) {
+  .site-header .header-search { display: none; }
+}
+@media (max-width: 767px) {
+  .site-header .site-logo { position: absolute; left: 16px; }
+  .site-header > div { min-height: 56px; }
+}
