@@ -74,12 +74,12 @@ export function FiltersPanel({
   }
 
   return (
-    <div className="flex flex-col h-full bg-white font-sans select-none">
+    <div className="elite-filters-panel flex flex-col h-full bg-white font-sans select-none">
       {/* FILTER PANEL HEADER */}
-      <div className="flex items-center justify-between pb-4 mb-4 border-b border-gray-100 shrink-0">
+      <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-200 shrink-0">
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-6 bg-brand-orange rounded-full"></span>
-          <h2 className="text-[14px] font-black uppercase tracking-[0.2em] text-gray-900">
+          <h2 className="text-[15px] font-semibold normal-case tracking-tight text-slate-900">
             Filters
           </h2>
         </div>
@@ -88,7 +88,7 @@ export function FiltersPanel({
           {hasActiveFilters && (
             <button
               onClick={onResetFilters}
-              className="text-[10px] font-bold uppercase tracking-wider text-gray-400 hover:text-brand-orange flex items-center gap-1 transition-colors p-1"
+              className="text-[11px] font-medium normal-case tracking-normal text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors p-1"
               title="Reset All Filters"
             >
               <RotateCcw className="w-3.5 h-3.5" /> Clear
@@ -113,12 +113,12 @@ export function FiltersPanel({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="flex flex-wrap gap-1.5 mb-5 p-2 bg-gray-50/70 border border-gray-100 rounded-xl shrink-0"
+            className="flex flex-wrap gap-1.5 mb-5 p-2 bg-slate-50 border border-slate-100 rounded-2xl shrink-0"
           >
             {activeTags.map((tag, i) => (
               <span 
                 key={`${tag.type}-${tag.value}-${i}`}
-                className="inline-flex items-center gap-1 bg-white border border-gray-100 text-[10px] font-extrabold uppercase tracking-wider text-gray-700 pl-2.5 pr-1.5 py-1 rounded-lg shadow-sm"
+                className="inline-flex items-center gap-1 bg-white border border-slate-200 text-[10px] font-semibold normal-case tracking-normal text-slate-700 pl-2.5 pr-1.5 py-1 rounded-lg shadow-sm"
               >
                 <span className="text-gray-400 text-[9px] font-medium">{tag.type}:</span>
                 <span>{tag.value}</span>
@@ -138,10 +138,10 @@ export function FiltersPanel({
       <div className={`flex-1 overflow-y-auto space-y-4 pr-1.5 scrollbar-thin scrollbar-thumb-gray-200 ${onClose ? 'pb-32' : 'pb-6'}`}>
         
         {/* SECTION: CATEGORIES */}
-        <div className="border border-gray-100/80 rounded-2xl p-4 transition-all hover:border-gray-200/80 bg-white">
+        <div className="border border-slate-200 rounded-2xl p-4 transition-colors hover:border-slate-300 bg-white">
           <button
             onClick={() => toggleSection('categories')}
-            className="flex w-full items-center justify-between font-black text-[11px] uppercase tracking-[0.18em] text-gray-800"
+            className="flex w-full items-center justify-between font-semibold text-[12px] normal-case tracking-tight text-slate-800"
           >
             <span className="flex items-center gap-2">Categories</span>
             {openSections.categories ? <ChevronUp className="w-4 h-4 text-gray-400" /> : <ChevronDown className="w-4 h-4 text-gray-400" />}
@@ -218,7 +218,7 @@ export function FiltersPanel({
                       value={filters.priceRange[0] === 0 ? '' : filters.priceRange[0]}
                       placeholder="0"
                       onChange={e => onFilterChange('priceRange', [Math.max(0, Number(e.target.value)), filters.priceRange[1]])}
-                      className="w-full pl-11 pr-3 py-2.5 bg-gray-50/70 border border-gray-100 rounded-xl text-xs font-bold text-gray-800 focus:outline-none focus:ring-1 focus:ring-brand-orange focus:bg-white transition-all"
+                      className="w-full pl-11 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-200 focus:bg-white transition-all"
                     />
                   </div>
                   <span className="text-gray-300 font-bold">-</span>
@@ -273,10 +273,10 @@ export function FiltersPanel({
                         key={color}
                         type="button"
                         onClick={() => onToggleColor(color)}
-                        className={`text-[10px] font-black uppercase py-2.5 rounded-xl border text-center transition-all ${
+                        className={`text-[11px] font-medium normal-case py-2.5 rounded-full border text-center transition-all ${
                           isSelected 
-                            ? 'bg-black text-white border-black shadow-md' 
-                            : 'border-gray-100 bg-gray-50/30 hover:bg-white hover:border-black text-gray-700 font-extrabold'
+                            ? 'bg-black text-white border-black' 
+                            : 'border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-400 text-slate-700 font-medium'
                         }`}
                       >
                         {color}
@@ -387,7 +387,7 @@ export function FiltersPanel({
         <div className={`pt-4 border-t border-gray-100 shrink-0 ${onClose ? 'pb-24' : 'pb-2'}`}>
           <button
             onClick={onResetFilters}
-            className="w-full py-3 px-4 bg-black hover:bg-brand-orange text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2"
+            className="w-full py-3 px-4 bg-black hover:bg-slate-800 text-white text-[11px] font-semibold normal-case tracking-wide rounded-full shadow-none transition-colors duration-200 flex items-center justify-center gap-2"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Clear All Filters
           </button>
