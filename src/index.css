@@ -667,3 +667,49 @@ button, a, input, select, textarea { overflow-wrap: normal; }
   }
   .eh-hero-carousel .eh-hero-pagination { margin-top: 24px; }
 }
+
+
+/* Keep hero carousel dimensions independent of uploaded image dimensions. */
+.eh-hero-carousel {
+  height: 640px;
+  min-height: 640px;
+  max-height: 640px;
+}
+.eh-hero-carousel .eh-hero-image {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+.eh-hero-carousel .eh-hero-picture,
+.eh-hero-carousel .eh-hero-picture img {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+.eh-hero-carousel .eh-hero-picture img {
+  width: 100%;
+  object-fit: cover;
+}
+@media (max-width: 767px) {
+  .eh-hero-carousel {
+    height: 520px;
+    min-height: 520px;
+    max-height: 520px;
+  }
+  .eh-hero-carousel .eh-hero-image {
+    height: 520px;
+    min-height: 0;
+    max-height: 520px;
+  }
+  .eh-hero-carousel .eh-hero-copy {
+    height: 520px;
+    min-height: 520px;
+    max-height: 520px;
+  }
+  .eh-hero-carousel .eh-hero-picture,
+  .eh-hero-carousel .eh-hero-picture img {
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+  }
+}
