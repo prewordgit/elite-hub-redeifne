@@ -602,3 +602,19 @@ button, a, input, select, textarea { overflow-wrap: normal; }
   .home-site-footer { padding-top: 40px; padding-bottom: 96px; }
   .home-site-footer .grid { gap: 28px; margin-bottom: 32px; }
 }
+
+
+/* Shop by Category — centered uppercase editorial treatment */
+.eh-catalogue .eh-section-header {
+  text-align: center;
+}
+.eh-catalogue .eh-section-header h2,
+.eh-catalogue .eh-section-header p,
+.eh-catalogue .eh-category-card span {
+  text-transform: uppercase;
+}
+.eh-catalogue .eh-category-card a {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
