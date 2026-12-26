@@ -4,6 +4,7 @@ import { Product } from '../../data/mockData';
 import { Heart, ShoppingCart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useCart } from '../../context/CartContext';
+import { formatPrice } from '../../lib/utils';
 
 export function ProductCard({ product }: { product: Product; key?: React.Key }) {
   const { addToCart, setQuickViewProduct } = useCart();
@@ -38,7 +39,7 @@ export function ProductCard({ product }: { product: Product; key?: React.Key }) 
       whileHover={{ y: -4 }}
       className="group h-full flex flex-col"
     >
-      <div className="relative bg-card rounded-lg overflow-hidden mb-3 aspect-[3/4]">
+      <div className="eh-product-photo relative bg-card rounded-lg overflow-hidden mb-3 aspect-[3/4]">
         {/* Image Container */}
         <Link to={`/product/${product.id}`} className="w-full h-full relative bg-muted block">
           <img
