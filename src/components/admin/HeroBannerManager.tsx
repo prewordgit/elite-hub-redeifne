@@ -1,7 +1,33 @@
 import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 import { ArrowDown, ArrowUp, Image as ImageIcon, Pencil, Plus, Trash2, X } from "lucide-react";
 import { getHeroBanners, saveHeroBanners, type HeroBanner } from "../../data/heroBanners";
+
+const compressImage = (file: File, maxWidth: number): Promise<string> =>
+  new Promise((resolve, reject) => {
+    if (!file.type.startsWith("image/")) { reject(new Error("Please select an image file.")); return; }
+    const objectUrl = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      const scale = Math.min(1, maxWidth / image.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(image.width * scale);
+      canvas.height = Math.round(image.height * scale);
+      const context = canvas.getContext("2d");
+      if (!context) { URL.revokeObjectURL(objectUrl); reject(new Error("Could not process this image.")); return; }
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        URL.revokeObjectURL(objectUrl);
+        if (!blob) { reject(new Error("Could not process this image.")); return; }
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(new Error("Could not read this image."));
+        reader.readAsDataURL(blob);
+      }, "image/jpeg", 0.78);
+    };
+    image.onerror = () => { URL.revokeObjectURL(objectUrl); reject(new Error("Could not load this image.")); };
+    image.src = objectUrl;
+  });
 
 const emptyBanner = (): Omit<HeroBanner, "id" | "order"> => ({
   title: "",
@@ -27,6 +53,20 @@ export function HeroBannerManager() {
     setForm((current) => ({ ...current, [key]: value }));
   };
 
+  const handleImageUpload = async (event: ChangeEvent<HTMLInputElement>, field: "desktopImage" | "mobileImage") => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setMessage("");
+    try {
+      const imageData = await compressImage(file, field === "desktopImage" ? 1800 : 1000);
+      updateField(field, imageData);
+      setMessage((field === "desktopImage" ? "Desktop" : "Mobile") + " image uploaded. Save the banner to apply it.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Image upload failed.");
+    }
+    event.target.value = "";
+  };
+
   const resetForm = () => {
     setForm(emptyBanner());
     setEditingId(null);
@@ -35,7 +75,7 @@ export function HeroBannerManager() {
   const saveBanner = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!form.title.trim() || !form.desktopImage.trim() || !form.buttonLink.trim()) {
-      setMessage("Please add a title, desktop image URL and button link.");
+      setMessage("Please add a title, upload a desktop image and enter a button link.");
       return;
     }
     if (editingId) {
@@ -138,8 +178,24 @@ export function HeroBannerManager() {
           <form onSubmit={saveBanner} className="space-y-4">
             <div><label className={labelClass}>Title *</label><input className={inputClass} value={form.title} onChange={(e) => updateField("title", e.target.value)} required /></div>
             <div><label className={labelClass}>Subtitle</label><textarea className={inputClass} rows={3} value={form.subtitle} onChange={(e) => updateField("subtitle", e.target.value)} /></div>
-            <div><label className={labelClass}>Desktop image URL *</label><input className={inputClass} type="text" value={form.desktopImage} onChange={(e) => updateField("desktopImage", e.target.value)} placeholder="https://..." required /></div>
-            <div><label className={labelClass}>Mobile image URL</label><input className={inputClass} type="text" value={form.mobileImage} onChange={(e) => updateField("mobileImage", e.target.value)} placeholder="Leave blank to use desktop image" /></div>
+            <div>
+              <label className={labelClass}>Desktop banner image *</label>
+              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-gray-300 bg-gray-50 px-4 py-4 text-sm font-semibold text-gray-700 hover:border-brand-orange">
+                <ImageIcon size={17} /> {form.desktopImage ? "Replace desktop image" : "Choose desktop image"}
+                <input className="sr-only" type="file" accept="image/*" onChange={(event) => handleImageUpload(event, "desktopImage")} />
+              </label>
+              {form.desktopImage && <img src={form.desktopImage} alt="Desktop banner preview" className="mt-3 h-28 w-full rounded-md bg-gray-100 object-cover" />}
+              <p className="mt-1 text-[11px] text-gray-400">Recommended: wide landscape image.</p>
+            </div>
+            <div>
+              <label className={labelClass}>Mobile banner image (optional)</label>
+              <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-gray-300 bg-gray-50 px-4 py-4 text-sm font-semibold text-gray-700 hover:border-brand-orange">
+                <ImageIcon size={17} /> {form.mobileImage ? "Replace mobile image" : "Choose mobile image"}
+                <input className="sr-only" type="file" accept="image/*" onChange={(event) => handleImageUpload(event, "mobileImage")} />
+              </label>
+              {form.mobileImage && <img src={form.mobileImage} alt="Mobile banner preview" className="mt-3 h-36 w-24 rounded-md bg-gray-100 object-cover" />}
+              <p className="mt-1 text-[11px] text-gray-400">If omitted, the desktop image is used on mobile.</p>
+            </div>
             <div><label className={labelClass}>Button text</label><input className={inputClass} value={form.buttonText} onChange={(e) => updateField("buttonText", e.target.value)} /></div>
             <div><label className={labelClass}>Button link *</label><input className={inputClass} value={form.buttonLink} onChange={(e) => updateField("buttonLink", e.target.value)} placeholder="/search?category=Hoodies" required /></div>
             <label className="flex items-center gap-3 text-sm font-medium text-gray-700"><input type="checkbox" checked={form.isActive} onChange={(e) => updateField("isActive", e.target.checked)} className="h-4 w-4 accent-brand-orange" /> Show this banner on homepage</label>
@@ -150,7 +206,7 @@ export function HeroBannerManager() {
           </form>
         </section>
       </div>
-      <p className="text-xs leading-relaxed text-gray-400">Banner changes are saved in this browser's local storage. They are not shared across devices or browsers and are not protected by server-side admin permissions.</p>
+      <p className="text-xs leading-relaxed text-gray-400">Uploaded images are resized and saved with banner settings in this browser's local storage. They are not shared across devices or browsers and are not protected by server-side admin permissions.</p>
     </div>
   );
 }
