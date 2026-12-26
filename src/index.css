@@ -1,32 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-orange: #F4941C;
-  --color-brand-black: #1A1A1A;
+  --color-brand-orange: #C2410C;
+  --color-brand-black: #141414;
   --color-brand-white: #FFFFFF;
-  --color-brand-gray: #F3F4F6;
-  --color-brand-gray-dark: #9CA3AF;
+  --color-brand-gray: #F6F4EF;
+  --color-brand-gray-dark: #57534E;
 
   /* Shadcn standard variables for v0 components */
-  --color-background: #FFFFFF;
-  --color-foreground: #1A1A1A;
+  --color-background: #F6F4EF;
+  --color-foreground: #141414;
   --color-card: #FFFFFF;
   --color-card-foreground: #1A1A1A;
   --color-popover: #FFFFFF;
   --color-popover-foreground: #1A1A1A;
-  --color-primary: #1A1A1A;
-  --color-primary-foreground: #FFFFFF;
-  --color-secondary: #F3F4F6;
-  --color-secondary-foreground: #1A1A1A;
-  --color-muted: #F3F4F6;
-  --color-muted-foreground: #6B7280;
-  --color-accent: #F3F4F6;
-  --color-accent-foreground: #1A1A1A;
+  --color-primary: #141414;
+  --color-primary-foreground: #F6F4EF;
+  --color-secondary: #EFECE6;
+  --color-secondary-foreground: #141414;
+  --color-muted: #EFECE6;
+  --color-muted-foreground: #57534E;
+  --color-accent: #EFECE6;
+  --color-accent-foreground: #141414;
   --color-destructive: #EF4444;
   --color-destructive-foreground: #FFFFFF;
-  --color-border: #E5E7EB;
-  --color-input: #E5E7EB;
-  --color-ring: #1A1A1A;
+  --color-border: #E5E0D8;
+  --color-input: #D6D3C9;
+  --color-ring: #141414;
 
   --font-sans: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Outfit", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
@@ -35,7 +35,7 @@
 @layer base {
   body {
     font-family: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
-    @apply antialiased bg-brand-white text-brand-black;
+    @apply antialiased bg-brand-gray text-brand-black;
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -62,11 +62,11 @@
 
 /* Elite Hub reference-led storefront refresh */
 :root {
-  --elite-surface: #f1f5f9;
-  --elite-line: #e2e8f0;
-  --elite-muted: #64748b;
+  --elite-surface: #EFECE6;
+  --elite-line: #E5E0D8;
+  --elite-muted: #57534E;
 }
-.product-detail-page, .cart-page, .home-page { color: #171717; }
+.product-detail-page, .cart-page, .home-page { color: #141414; }
 .product-detail-container, .cart-page { max-width: 1240px; }
 .product-breadcrumb a { text-decoration: none; }
 .product-main-image { background: var(--elite-surface); }
@@ -108,7 +108,7 @@
 
 /* Shop filters — aligned with the clean slate storefront */
 .elite-filters-panel { color: #171717; }
-.elite-filters-panel > div:first-child { border-color: #e2e8f0; }
+.elite-filters-panel > div:first-child { border-color: #E5E0D8; }
 .elite-filters-panel input[type="number"] { border-radius: 9999px; }
 .elite-filters-panel input[type="number"]:focus { --tw-ring-color: #e2e8f0; }
 .elite-filters-panel .overflow-y-auto { scrollbar-color: #cbd5e1 transparent; scrollbar-width: thin; }
@@ -294,7 +294,7 @@ button, input, textarea, select, nav a, label {
   align-items: end;
   margin-bottom: 32px;
   padding-bottom: 18px;
-  border-color: #e8edf2;
+  border-color: #E5E0D8;
 }
 .home-page .home-collection .grid {
   column-gap: clamp(12px, 2vw, 24px);
@@ -303,7 +303,7 @@ button, input, textarea, select, nav a, label {
 .home-page .home-collection .group > div:first-child {
   overflow: hidden;
   border-radius: 14px;
-  background: #f1f5f9;
+  background: #EFECE6;
   margin-bottom: 14px;
 }
 .home-page .home-collection .group > div:first-child img {
