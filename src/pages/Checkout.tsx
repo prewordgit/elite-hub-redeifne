@@ -276,11 +276,11 @@ export function Checkout() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold uppercase text-gray-500">{t.email}</label>
-                  <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C] transition" />
+                  <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#F4941C] focus:ring-1 focus:ring-[#F4941C] transition" />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold uppercase text-gray-500">{t.phone}</label>
-                  <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C] transition" />
+                  <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#F4941C] focus:ring-1 focus:ring-[#F4941C] transition" />
                 </div>
               </div>
             </section>
@@ -291,16 +291,16 @@ export function Checkout() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold uppercase text-gray-500">{t.firstName}</label>
-                  <input required type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C] transition" />
+                  <input required type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#F4941C] focus:ring-1 focus:ring-[#F4941C] transition" />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold uppercase text-gray-500">{t.lastName}</label>
-                  <input required type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C] transition" />
+                  <input required type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#F4941C] focus:ring-1 focus:ring-[#F4941C] transition" />
                 </div>
               </div>
               <div className="space-y-1.5 mt-4">
                 <label className="text-xs font-bold uppercase text-gray-500">{t.address}</label>
-                <input required type="text" value={address} onChange={(e) => setAddress(e.target.value)} className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C] transition" />
+                <input required type="text" value={address} onChange={(e) => setAddress(e.target.value)} className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#F4941C] focus:ring-1 focus:ring-[#F4941C] transition" />
               </div>
             </section>
 
@@ -308,18 +308,18 @@ export function Checkout() {
             <section className="bg-white p-6 rounded-[20px] border border-gray-100 shadow-sm">
               <h2 className="text-sm font-bold uppercase text-gray-900 mb-5 tracking-wide">{t.payment}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className={`p-4 border rounded-xl cursor-pointer transition ${paymentMethod === 'cod' ? 'border-[#C2410C] bg-[#C2410C]/5' : 'border-gray-200 hover:border-gray-300'}`}>
+                <label className={`p-4 border rounded-xl cursor-pointer transition ${paymentMethod === 'cod' ? 'border-[#F4941C] bg-[#F4941C]/5' : 'border-gray-200 hover:border-gray-300'}`}>
                   <input type="radio" name="payment" checked={paymentMethod === 'cod'} onChange={() => setPaymentMethod('cod')} className="hidden" />
                   <span className="text-sm font-semibold text-gray-900">{t.cod}</span>
                 </label>
-                <label className={`p-4 border rounded-xl cursor-pointer transition ${paymentMethod !== 'cod' ? 'border-[#C2410C] bg-[#C2410C]/5' : 'border-gray-200 hover:border-gray-300'}`}>
+                <label className={`p-4 border rounded-xl cursor-pointer transition ${paymentMethod !== 'cod' ? 'border-[#F4941C] bg-[#F4941C]/5' : 'border-gray-200 hover:border-gray-300'}`}>
                   <input type="radio" name="payment" checked={paymentMethod !== 'cod'} onChange={() => setPaymentMethod('bkash')} className="hidden" />
                   <span className="text-sm font-semibold text-gray-900">{t.mobileBanking}</span>
                 </label>
               </div>
             </section>
 
-            <button type="submit" className="w-full bg-[#C2410C] text-white font-bold text-sm py-4 rounded-xl hover:bg-[#9A3412] transition shadow-md">
+            <button type="submit" className="w-full bg-[#F4941C] text-white font-bold text-sm py-4 rounded-xl hover:bg-[#e08615] transition shadow-md">
               {t.orderBtn}
             </button>
           </form>
@@ -343,7 +343,7 @@ export function Checkout() {
             <div className="border-t border-gray-100 pt-4 space-y-2 text-sm">
               <div className="flex justify-between"><span className="text-gray-500">{t.subtotal}</span><span className="font-semibold">{formatPrice(cartTotal)}</span></div>
               <div className="flex justify-between"><span className="text-gray-500">{t.shippingLabel}</span><span className="font-semibold">{formatPrice(shipping)}</span></div>
-              <div className="flex justify-between pt-2 text-lg font-bold"><span className="text-gray-900">{t.totalLabel}</span><span className="text-[#C2410C]">{formatPrice(finalTotal)}</span></div>
+              <div className="flex justify-between pt-2 text-lg font-bold"><span className="text-gray-900">{t.totalLabel}</span><span className="text-[#F4941C]">{formatPrice(finalTotal)}</span></div>
             </div>
           </div>
         </div>
