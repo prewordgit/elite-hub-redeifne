@@ -329,8 +329,8 @@ button, input, textarea, select, nav a, label {
   padding: clamp(44px, 7vw, 88px) clamp(24px, 6vw, 72px);
   border: 1px solid rgba(255,255,255,.1);
   background:
-    radial-gradient(ellipse at 82% 18%, rgba(244,148,28,.16), transparent 34%),
-    #111111;
+    radial-gradient(ellipse at 82% 18%, rgba(194,65,12,.16), transparent 34%),
+    #141414;
 }
 .home-page .home-promo h2 {
   font-size: clamp(2.4rem, 5vw, 4.4rem);
