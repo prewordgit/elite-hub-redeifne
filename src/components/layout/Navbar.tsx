@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { ShoppingBag, Search, Menu, User, X, HelpCircle, Phone, Truck } from "lucide-react";
+import { ShoppingBag, Search, Menu, User, X, ChevronDown } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { useState } from "react";
 import { CATEGORIES } from "../../data/mockData";
@@ -12,6 +12,7 @@ export function Navbar() {
   const { language, setLanguage, t } = useLanguage();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
+  const [isPanjabiOpen, setIsPanjabiOpen] = useState(false);
   const navigate = useNavigate();
 
   return (
@@ -78,17 +79,62 @@ export function Navbar() {
                   {t("all_categories")}
                 </Link>
               </li>
-              {CATEGORIES.map((category) => (
-                <li key={category}>
-                  <Link
-                    to={`/search?category=${category}`}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="block hover:text-brand-orange transition-colors py-1 capitalize"
-                  >
-                    {category}
-                  </Link>
-                </li>
-              ))}
+              {CATEGORIES.map((category) => {
+                if (category === "Casual Panjabi") return null;
+
+                if (category === "Premium Panjabi") {
+                  return (
+                    <li key="Panjabi">
+                      <button
+                        type="button"
+                        onClick={() => setIsPanjabiOpen((open) => !open)}
+                        aria-expanded={isPanjabiOpen}
+                        className="w-full flex items-center justify-between hover:text-brand-orange transition-colors py-1 capitalize text-left"
+                      >
+                        <span>Panjabi</span>
+                        <ChevronDown
+                          className={`w-4 h-4 shrink-0 transition-transform duration-300 ${isPanjabiOpen ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                      <motion.div
+                        initial={false}
+                        animate={{
+                          height: isPanjabiOpen ? "auto" : 0,
+                          opacity: isPanjabiOpen ? 1 : 0,
+                        }}
+                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                        className="overflow-hidden"
+                      >
+                        <ul className="pl-4 pt-2 space-y-2 border-l border-gray-200 ml-1.5">
+                          {["Premium Panjabi", "Casual Panjabi"].map((panjabiCategory) => (
+                            <li key={panjabiCategory}>
+                              <Link
+                                to={`/search?category=${panjabiCategory}`}
+                                onClick={() => setIsMobileMenuOpen(false)}
+                                className="block py-1 text-[12px] font-medium text-gray-700 hover:text-brand-orange transition-colors capitalize"
+                              >
+                                {panjabiCategory}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </motion.div>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={category}>
+                    <Link
+                      to={`/search?category=${category}`}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="block hover:text-brand-orange transition-colors py-1 capitalize"
+                    >
+                      {category}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </section>
 
