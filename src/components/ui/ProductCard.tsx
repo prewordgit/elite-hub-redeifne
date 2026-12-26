@@ -146,15 +146,25 @@ export function ProductCard({ product }: { product: Product; key?: React.Key }) 
         {/* Price */}
         <div className="flex items-baseline gap-2 mt-auto">
           <span className="font-bold text-foreground">
-            ${product.price.toFixed(2)}
+            {formatPrice(product.price)}
           </span>
           {product.originalPrice && (
             <span className="text-xs text-muted-foreground line-through">
-              ${product.originalPrice.toFixed(2)}
+              {formatPrice(product.originalPrice)}
             </span>
           )}
         </div>
       </div>
+
+      <button
+        type="button"
+        onClick={handleQuickAdd}
+        disabled={!product.inStock}
+        className="eh-product-add-button"
+      >
+        <ShoppingCart className="h-4 w-4" />
+        Add to cart
+      </button>
 
       {/* In Stock Status */}
       <div className="mt-3">
