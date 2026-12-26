@@ -1,0 +1,29 @@
+I want to redesign the spacing, layout, buttons, and typography of my Product Detail page and Cart page (and apply the same clean design feel to the Landing/Home page) to match the attached reference images.
+
+Important rules: Do NOT touch any JavaScript/TypeScript logic, state management, API calls, or existing functionality. Only update the CSS and minimal presentation-only Tailwind classes in TSX where necessary. Keep everything responsive.
+
+Here are the specific design changes based on the reference images:
+
+1. Overall Style & Spacing:
+- Minimal, clean, airy layout with generous whitespace and soft rounded corners.
+- Use subtle light gray (#F1F5F9 / soft slate) backgrounds for image containers, input fields, and secondary buttons/pills.
+- Use thin, light horizontal divider lines between sections and cart items instead of heavy borders or shadows.
+
+2. Product Detail Page (Image 2):
+- Two-column layout: large rounded product image on the left with a row of 4 small rounded thumbnail boxes underneath; product details on the right.
+- Breadcrumb navigation (Home > Product Detail) at the top in muted gray.
+- Category badge pill (e.g., Clothing) with a thin border and rounded-full shape above the product title.
+- Clean typography for the product title, bold price, and star rating with muted review count.
+- Size selector: rounded pill buttons (S, M, L, XL, etc.). Selected state is solid black with white text; unselected state is soft light gray with dark text.
+- Quantity selector: clean - and + icons with the number inside a soft rounded gray pill.
+- Action buttons: side-by-side full-pill (rounded-full) buttons—Add to cart in soft light gray with dark text, and Buy now in solid black with white text.
+- Description section separated by a thin divider line with clean, readable body text.
+
+3. Cart Page (Image 1):
+- Clean two-column layout: item table/list on the left, and a soft rounded Summary card on the right (with Subtotal, Shipping, rounded promo code input, Total, and a full-pill solid black checkout button).
+- Each cart row includes a small rounded product thumbnail, title, muted size text, a red Remove text button with a trash icon, the same pill-style - [qty] + quantity selector, unit price, and bold subtotal.
+
+4. Header / Search:
+- Keep the top bar minimal with a bold brand logo on the left and a wide, rounded-full light gray search bar with a magnifying glass icon on the right.
+
+Please inspect the relevant files for these pages first, and then apply these visual updates carefully.
