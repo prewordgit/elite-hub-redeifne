@@ -31,7 +31,7 @@ export function Footer() {
   return (
     <>
       {/* Brand Value Proposition Bar */}
-      <div className="border-t border-b border-white/5 bg-black py-12">
+      <div className="home-trust-strip border-t border-b border-white/5 bg-black py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="flex items-center gap-4 group">
@@ -74,7 +74,7 @@ export function Footer() {
         </div>
       </div>
 
-      <footer className="bg-black pt-16 pb-16 text-white">
+      <footer className="home-site-footer bg-black pt-16 pb-16 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
             <div className="flex flex-col">
