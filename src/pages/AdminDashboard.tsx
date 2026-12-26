@@ -12,6 +12,7 @@ import {
   Trash2,
   X,
   DollarSign,
+  Images,
 } from "lucide-react";
 import { Logo } from "../components/ui/Logo";
 import { refreshCategories } from "../data/mockData";
@@ -21,6 +22,7 @@ import { CustomersManager } from "../components/admin/CustomersManager";
 import { CouponsManager } from "../components/admin/CouponsManager";
 import { SettingsManager } from "../components/admin/SettingsManager";
 import { StatCard } from "../components/admin/StatCard";
+import { HeroBannerManager } from "../components/admin/HeroBannerManager";
 
 interface CategoryItem {
   id: string;
@@ -249,6 +251,11 @@ export function AdminDashboard() {
               id: "categories",
               icon: <Layers className="w-4 h-4" />,
               label: "Categories",
+            },
+            {
+              id: "hero-banners",
+              icon: <Images className="w-4 h-4" />,
+              label: "Hero Banners",
             },
             {
               id: "customers",
@@ -737,6 +744,8 @@ export function AdminDashboard() {
           </div>
         )}
 
+        {activeTab === "hero-banners" && <HeroBannerManager />}
+
         {activeTab === "orders" && <OrdersManager />}
 
         {activeTab === "products" && <ProductsManager />}
@@ -749,6 +758,7 @@ export function AdminDashboard() {
 
         {activeTab !== "overview" &&
           activeTab !== "categories" &&
+          activeTab !== "hero-banners" &&
           activeTab !== "orders" &&
           activeTab !== "products" &&
           activeTab !== "customers" &&
