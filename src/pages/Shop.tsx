@@ -76,7 +76,7 @@ export function Shop() {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "tween", duration: 0.3 }}
-              className="relative w-[85%] max-w-sm bg-background h-full shadow-xl flex flex-col z-50"
+              className="relative w-[85%] max-w-sm bg-background h-full shadow-none flex flex-col z-50"
             >
               <div className="flex-1 h-full overflow-hidden p-4 pb-24 flex flex-col bg-white">
                 <FiltersPanel
