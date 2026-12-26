@@ -502,3 +502,42 @@ p, li, dt, dd, blockquote, label, small,
 .eh-promo-button:hover {
   background: #e88710;
 }
+
+
+/* Product detail mobile quantity + CTA: keep controls on one row. */
+@media (max-width: 639px) {
+  .product-cta-row {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .product-cta-row .product-quantity {
+    flex: 0 0 112px;
+    width: 112px;
+    min-width: 112px;
+    height: 46px;
+    min-height: 46px;
+    border-radius: 9999px;
+    overflow: hidden;
+    flex-wrap: nowrap;
+  }
+  .product-cta-row .product-quantity button {
+    flex: 0 0 34px;
+    width: 34px;
+    min-width: 34px;
+    height: 46px;
+    padding: 0;
+  }
+  .product-cta-row > button {
+    flex: 1 1 0%;
+    min-width: 0;
+    width: auto;
+    height: 46px;
+    min-height: 46px;
+    padding-inline: 10px;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+}
