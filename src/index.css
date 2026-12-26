@@ -608,9 +608,7 @@ button, a, input, select, textarea { overflow-wrap: normal; }
 .eh-catalogue .eh-section-header {
   text-align: center;
 }
-.eh-catalogue .eh-section-header h2,
-.eh-catalogue .eh-section-header p,
-.eh-catalogue .eh-category-card span {
+.eh-catalogue .eh-section-header h2 {
   text-transform: uppercase;
 }
 .eh-catalogue .eh-category-card a {
