@@ -180,15 +180,17 @@ export function HeroBannerManager() {
             <div><label className={labelClass}>Subtitle</label><textarea className={inputClass} rows={3} value={form.subtitle} onChange={(e) => updateField("subtitle", e.target.value)} /></div>
             <div>
               <label className={labelClass}>Desktop banner image *</label>
+              <p className="mb-2 text-xs font-medium text-gray-500">Recommended size: <strong className="text-gray-800">1600 × 1200 px</strong> (landscape, 4:3)</p>
               <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-gray-300 bg-gray-50 px-4 py-4 text-sm font-semibold text-gray-700 hover:border-brand-orange">
                 <ImageIcon size={17} /> {form.desktopImage ? "Replace desktop image" : "Choose desktop image"}
                 <input className="sr-only" type="file" accept="image/*" onChange={(event) => handleImageUpload(event, "desktopImage")} />
               </label>
               {form.desktopImage && <img src={form.desktopImage} alt="Desktop banner preview" className="mt-3 h-28 w-full rounded-md bg-gray-100 object-cover" />}
-              <p className="mt-1 text-[11px] text-gray-400">Recommended: wide landscape image.</p>
+              <p className="mt-1 text-[11px] text-gray-400">Use a high-quality landscape image. The hero image area may crop slightly to fit.</p>
             </div>
             <div>
               <label className={labelClass}>Mobile banner image (optional)</label>
+              <p className="mb-2 text-xs font-medium text-gray-500">Recommended size: <strong className="text-gray-800">900 × 1200 px</strong> (portrait, 3:4)</p>
               <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-gray-300 bg-gray-50 px-4 py-4 text-sm font-semibold text-gray-700 hover:border-brand-orange">
                 <ImageIcon size={17} /> {form.mobileImage ? "Replace mobile image" : "Choose mobile image"}
                 <input className="sr-only" type="file" accept="image/*" onChange={(event) => handleImageUpload(event, "mobileImage")} />
