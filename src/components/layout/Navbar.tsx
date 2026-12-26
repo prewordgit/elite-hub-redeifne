@@ -196,8 +196,8 @@ export function Navbar() {
       </div>
 
       {/* MAIN HEADER WITH GLASSMORPHISM */}
-      <header className="border-b border-gray-100/70 sticky top-0 bg-white/95 backdrop-blur-md z-50 transition-all duration-300 shadow-sm/30">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-1.5 md:py-3 flex items-center justify-between w-full relative min-h-[50px] md:min-h-auto">
+      <header className="site-header border-b border-slate-100 sticky top-0 bg-white/95 backdrop-blur-md z-50 transition-all duration-300 shadow-none">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 py-2.5 md:py-3 flex items-center justify-between gap-4 w-full relative min-h-[58px]">
           
           {isMobileSearchOpen ? (
             <div className="flex flex-1 items-center animate-in fade-in zoom-in-95 duration-200">
@@ -251,7 +251,7 @@ export function Navbar() {
                 </div>
 
                 {/* Desktop Navigation Links */}
-                <nav className="hidden md:flex items-center gap-7 text-[10.5px] font-extrabold uppercase tracking-[0.2em] text-gray-600">
+                <nav className="hidden md:flex items-center gap-5 lg:gap-7 ml-48 text-[10.5px] font-extrabold uppercase tracking-[0.2em] text-gray-600">
                   <Link
                     to="/search?category=New"
                     className="hover:text-brand-orange transition-all duration-300 relative py-1.5 group"
@@ -284,7 +284,7 @@ export function Navbar() {
               </div>
 
               {/* Center Side: Logo */}
-              <div className="flex items-center justify-center absolute left-1/2 transform -translate-x-1/2">
+              <div className="site-logo flex items-center justify-center absolute left-4 md:left-8 transform-none">
                 <Link
                   to="/"
                   className="text-[18px] md:text-[22px] font-black tracking-tighter italic flex items-center whitespace-nowrap group"
@@ -299,11 +299,11 @@ export function Navbar() {
               <div className="flex items-center justify-end flex-1 gap-3.5 md:gap-5">
                 
                 {/* Desktop Minimal Search bar */}
-                <div className="hidden xl:flex relative items-center">
+                <div className="header-search hidden xl:flex relative items-center w-[min(34vw,440px)]">
                   <input
                     type="text"
                     placeholder={t("search_placeholder")}
-                    className="bg-gray-50 hover:bg-gray-100 focus:bg-white border border-gray-100 focus:border-brand-orange text-[12px] py-2 pl-4 pr-10 rounded-xl w-48 focus:w-56 focus:outline-none focus:ring-1 focus:ring-brand-orange transition-all duration-300 font-medium placeholder-gray-400"
+                    className="w-full bg-slate-100 hover:bg-slate-200 focus:bg-slate-100 border border-transparent focus:border-slate-200 text-[13px] py-3 pl-5 pr-12 rounded-full focus:outline-none focus:ring-2 focus:ring-slate-200 transition-all duration-300 font-medium placeholder-slate-500"
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
                         if (e.currentTarget.value.trim()) {
@@ -316,7 +316,7 @@ export function Navbar() {
                       }
                     }}
                   />
-                  <Search className="w-4 h-4 absolute right-3.5 text-gray-400 pointer-events-none" />
+                  <Search className="w-4 h-4 absolute right-5 text-slate-500 pointer-events-none" />
                 </div>
 
                 <div className="flex items-center gap-2.5 md:gap-4">
