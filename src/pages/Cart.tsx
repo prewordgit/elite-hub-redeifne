@@ -22,42 +22,42 @@ export function Cart() {
   }
 
   return (
-    <main className="max-w-7xl mx-auto px-4 md:px-8 py-12 lg:py-20 flex-grow">
-      <h1 className="text-4xl font-black mb-12 uppercase tracking-widest text-brand-black">Your Cart</h1>
+    <main className="cart-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 flex-grow">
+      <h1 className="text-3xl md:text-4xl font-semibold mb-10 tracking-tight text-brand-black">Your Cart</h1>
 
-      <div className="flex flex-col lg:flex-row gap-12 lg:gap-20">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-10 lg:gap-14 items-start">
         {/* Cart Items */}
         <div className="flex-1">
-          <div className="hidden md:flex justify-between text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400 border-b border-gray-100 pb-4 mb-6">
+          <div className="hidden md:grid grid-cols-[minmax(0,1fr)_120px_110px] gap-6 text-[11px] font-semibold tracking-wide text-slate-500 border-b border-slate-200 pb-4 mb-2">
             <span className="w-1/2">Product</span>
             <span className="w-1/6 text-center">Quantity</span>
             <span className="w-1/6 text-right">Total</span>
           </div>
 
-          <div className="space-y-8">
+          <div className="cart-items-list space-y-0">
             {items.map(item => (
-               <div key={item.cartId} className="flex flex-col sm:flex-row gap-6 border-b border-gray-100 pb-8">
-                 <Link to={`/product/${item.id}`} className="w-full sm:w-32 aspect-[3/4] bg-gray-50 overflow-hidden flex-shrink-0">
+               <div key={item.cartId} className="cart-row grid grid-cols-1 sm:grid-cols-[104px_minmax(0,1fr)] lg:grid-cols-[104px_minmax(0,1fr)_110px] gap-4 sm:gap-5 py-6 border-b border-slate-200">
+                 <Link to={`/product/${item.id}`} className="w-28 sm:w-full aspect-[3/4] rounded-xl bg-slate-100 overflow-hidden flex-shrink-0">
                    <img src={item.images[0]} alt={item.name} className="w-full h-full object-cover bg-gradient-to-tr from-gray-200 to-gray-300" />
                  </Link>
                  
                  <div className="flex-1 flex flex-col justify-center">
                    <div className="flex justify-between mb-1">
-                     <Link to={`/product/${item.id}`} className="font-bold text-[14px] uppercase hover:text-brand-orange transition-colors line-clamp-1">
+                     <Link to={`/product/${item.id}`} className="font-semibold text-[15px] hover:text-brand-orange transition-colors line-clamp-2">
                        {item.name}
                      </Link>
                      <p className="font-mono text-gray-500 sm:hidden">{formatPrice(item.price * item.quantity)}</p>
                    </div>
                    
-                   <p className="text-gray-400 font-mono text-[13px] mb-4">{formatPrice(item.price)}</p>
+                   <p className="text-slate-500 text-[13px] mb-3">Unit price: <span className="font-medium text-slate-700">{formatPrice(item.price)}</span></p>
                    
-                   <div className="text-[12px] text-gray-500 space-y-1 mb-6 font-medium">
+                   <div className="text-[12px] text-slate-500 space-y-1 mb-4 font-medium">
                      <p>Color: <span className="text-brand-black ml-1">{item.selectedColor}</span></p>
                      <p>Size: <span className="text-brand-black ml-1">{item.selectedSize}</span></p>
                    </div>
 
-                   <div className="mt-auto flex items-center justify-between sm:justify-start gap-8">
-                     <div className="flex items-center border border-gray-200 h-10 w-28">
+                   <div className="mt-auto flex flex-wrap items-center justify-between sm:justify-start gap-5">
+                     <div className="cart-quantity flex items-center border-0 bg-slate-100 rounded-full h-10 w-28 overflow-hidden">
                        <button 
                          onClick={() => updateQuantity(item.cartId, item.quantity - 1)}
                          className="flex-1 flex justify-center items-center h-full hover:bg-gray-50 transition-colors text-brand-black"
@@ -75,7 +75,7 @@ export function Cart() {
 
                      <button 
                        onClick={() => removeFromCart(item.cartId)}
-                       className="text-gray-400 hover:text-red-500 transition-colors p-2 uppercase text-[10px] font-bold tracking-widest flex items-center gap-1"
+                       className="text-red-500 hover:text-red-700 transition-colors px-1 py-2 text-[11px] font-medium flex items-center gap-1"
                        aria-label="Remove item"
                      >
                        <Trash2 className="w-3 h-3" /> Remove
@@ -83,7 +83,7 @@ export function Cart() {
                    </div>
                  </div>
 
-                 <div className="hidden sm:flex w-1/6 justify-end items-center font-mono text-[14px] text-brand-black">
+                 <div className="hidden lg:flex justify-end items-center font-semibold text-[14px] text-brand-black">
                    {formatPrice(item.price * item.quantity)}
                  </div>
                </div>
@@ -92,11 +92,11 @@ export function Cart() {
         </div>
 
         {/* Order Summary */}
-        <div className="w-full lg:w-96 flex-shrink-0">
-          <div className="bg-gray-50 p-8 sticky top-24 border border-gray-100">
-            <h2 className="font-black text-xl uppercase tracking-widest mb-6 border-b border-gray-200 pb-4">Order Summary</h2>
+        <div className="w-full">
+          <div className="cart-summary bg-slate-50 p-6 sm:p-8 sticky top-24 rounded-3xl border border-slate-100">
+            <h2 className="font-semibold text-xl tracking-tight mb-6 border-b border-slate-200 pb-4">Order Summary</h2>
             
-            <div className="space-y-4 text-[13px] mb-6 pb-6 border-b border-gray-200 font-medium text-gray-500">
+            <div className="space-y-4 text-[13px] mb-6 pb-6 border-b border-slate-200 font-medium text-slate-500">
               <div className="flex justify-between">
                 <span>Subtotal</span>
                 <span className="text-brand-black font-mono">{formatPrice(cartTotal)}</span>
@@ -108,13 +108,13 @@ export function Cart() {
             </div>
 
             <div className="flex justify-between items-end mb-8 text-brand-black">
-              <span className="text-[12px] font-bold uppercase tracking-widest">Total</span>
+              <span className="text-[13px] font-semibold">Total</span>
               <span className="font-bold font-mono text-xl">{formatPrice(cartTotal)}</span>
             </div>
 
             <Link 
               to="/checkout"
-              className="block w-full py-4 bg-brand-black text-white text-center text-[11px] font-bold uppercase tracking-[0.2em] hover:bg-brand-orange transition-colors"
+              className="block w-full py-4 rounded-full bg-black text-white text-center text-[12px] font-semibold tracking-wide hover:bg-slate-800 transition-colors"
             >
               Secure Checkout
             </Link>
