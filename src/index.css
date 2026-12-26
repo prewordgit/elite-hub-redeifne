@@ -129,3 +129,95 @@
 button, input, textarea, select, nav, label {
   font-family: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
 }
+
+
+/* Refined typography scale — Outfit display / Inter interface */
+:root {
+  --elite-tracking-display: -0.0225em;
+  --elite-tracking-heading: -0.0125em;
+  --elite-tracking-body: 0;
+  --elite-tracking-ui: 0.005em;
+  --elite-leading-display: 1.08;
+  --elite-leading-heading: 1.25;
+  --elite-leading-body: 1.55;
+}
+
+body {
+  letter-spacing: var(--elite-tracking-body);
+  line-height: var(--elite-leading-body);
+}
+
+h1, .home-hero h1, [class*="hero"] h1 {
+  letter-spacing: var(--elite-tracking-display);
+  line-height: var(--elite-leading-display);
+  font-weight: 700;
+}
+
+h2, h3, h4, h5, h6,
+.home-page .home-collection h2,
+.product-info h1,
+[class*="section"] h2,
+[class*="card"] h3,
+[class*="Card"] h3 {
+  letter-spacing: var(--elite-tracking-heading);
+  line-height: var(--elite-leading-heading);
+}
+
+p, li, dd, .product-info, .cart-page, .product-detail-page {
+  letter-spacing: var(--elite-tracking-body);
+  line-height: var(--elite-leading-body);
+}
+
+button, input, textarea, select, nav a, label {
+  letter-spacing: var(--elite-tracking-ui);
+  line-height: 1.4;
+}
+
+.site-header nav a {
+  letter-spacing: 0.015em;
+  font-weight: 600;
+}
+
+.site-header .site-logo a,
+.site-header .site-logo a span,
+.site-header > div > div:first-child > span {
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.site-header .site-logo a {
+  font-style: italic;
+}
+
+.site-header [class*="tracking-"] {
+  letter-spacing: 0.015em;
+}
+
+.site-header .site-logo a [class*="tracking-"] {
+  letter-spacing: -0.015em;
+}
+
+/* Eyebrows and compact uppercase labels */
+.elite-filters-panel h2,
+.elite-filters-panel > div button,
+.elite-filters-panel label,
+.elite-filters-panel .text-\\[9px\\],
+.elite-filters-panel .text-\\[10px\\] {
+  letter-spacing: 0.04em;
+}
+
+.elite-filters-panel h2,
+.elite-filters-panel button {
+  line-height: 1.35;
+}
+
+/* Bengali text: comfortable spacing and line-height whenever language
+   is explicitly marked with lang="bn" by the document or an element. */
+:lang(bn),
+[lang="bn"],
+:lang(bn) *,
+[lang="bn"] * {
+  letter-spacing: 0 !important;
+  line-height: 1.7;
+  font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+}
