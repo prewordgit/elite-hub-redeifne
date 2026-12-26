@@ -5,19 +5,16 @@ import {
   User, 
   MapPin, 
   LogOut, 
-  Award, 
   Edit3, 
   Plus, 
   Trash2, 
   Check, 
-  ChevronRight, 
   Clock, 
   Phone, 
   ShoppingCart, 
   Shield,
   Eye,
   Calendar,
-  Sparkles,
   X
 } from "lucide-react";
 import { MOCK_PRODUCTS } from "../data/mockData";
