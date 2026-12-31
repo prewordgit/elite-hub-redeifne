@@ -11,6 +11,7 @@ interface ProductToolbarProps {
   currentSort: FilterState['sortBy']
   onSortChange: (sort: FilterState['sortBy']) => void
   onFilterToggle: () => void
+  onResetFilters: () => void
 }
 
 const SORT_OPTIONS: Array<{
@@ -28,7 +29,8 @@ export function ProductToolbar({
   activeFilterCount,
   currentSort,
   onSortChange,
-  onFilterToggle
+  onFilterToggle,
+  onResetFilters
 }: ProductToolbarProps) {
   const [isSortOpen, setIsSortOpen] = useState(false)
 
@@ -40,11 +42,12 @@ export function ProductToolbar({
       <div className="flex items-center justify-between flex-wrap gap-4">
         {/* Results Count */}
         <div className="text-sm text-muted-foreground">
-          Showing <span className="font-semibold text-foreground">{totalProducts}</span> products
+          <span className="font-semibold text-foreground">{totalProducts}</span> results
         </div>
 
         {/* Toolbar Actions */}
         <div className="flex items-center gap-3">
+          {activeFilterCount > 0 && <button type="button" onClick={onResetFilters} className="eh-filter-clear-pill">Clear all</button>}
           {/* Filter Button */}
           <motion.button
             whileHover={{ scale: 1.02 }}
