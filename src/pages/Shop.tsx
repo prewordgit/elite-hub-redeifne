@@ -81,6 +81,8 @@ export function Shop() {
               <div className="flex-1 h-full overflow-hidden p-4 pb-24 flex flex-col bg-white">
                 <FiltersPanel
                   filters={filters}
+                  products={products}
+                  totalProducts={filteredProducts.length}
                   onFilterChange={updateFilter}
                   onToggleCategory={toggleCategory}
                   onToggleColor={toggleColor}
@@ -101,6 +103,8 @@ export function Shop() {
             <div className="sticky top-24 h-[calc(100vh-6rem)]">
               <FiltersPanel
                 filters={filters}
+                products={products}
+                totalProducts={filteredProducts.length}
                 onFilterChange={updateFilter}
                 onToggleCategory={toggleCategory}
                 onToggleColor={toggleColor}
@@ -118,6 +122,7 @@ export function Shop() {
               currentSort={filters.sortBy}
               onSortChange={(sort) => updateFilter("sortBy", sort)}
               onFilterToggle={() => setIsMobileFiltersOpen(true)}
+              onResetFilters={resetFilters}
             />
 
             <ProductGrid
