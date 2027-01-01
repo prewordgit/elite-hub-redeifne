@@ -110,13 +110,15 @@ export function Home() {
       <section className="eh-section eh-products eh-best-sellers">
         <Container>
           <SectionHeader title={bn ? "বেস্ট সেলার" : "Best sellers"} subtitle={bn ? "সবার পছন্দের কালেকশন।" : "Popular picks from the current collection."} />
-          <AnimateStagger className="eh-product-grid">
-            {bestSellers.map((product) => (
-              <AnimateStaggerItem key={product.id}>
-                <ProductCard product={product} />
-              </AnimateStaggerItem>
-            ))}
-          </AnimateStagger>
+          <div className="eh-best-sellers-viewport">
+            <AnimateStagger className="eh-best-sellers-track">
+              {bestSellers.map((product) => (
+                <AnimateStaggerItem key={product.id} className="eh-best-sellers-item">
+                  <ProductCard product={product} />
+                </AnimateStaggerItem>
+              ))}
+            </AnimateStagger>
+          </div>
         </Container>
       </section>
     </main>
