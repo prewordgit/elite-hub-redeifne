@@ -109,7 +109,9 @@ export function Home() {
 
       <section className="eh-section eh-products eh-best-sellers">
         <Container>
-          <SectionHeader title={bn ? "বেস্ট সেলার" : "Best sellers"} subtitle={bn ? "সবার পছন্দের কালেকশন।" : "Popular picks from the current collection."} />
+          <header className="eh-section-header">
+            <h2>{bn ? "বেস্ট সেলার" : "Best sellers"}</h2>
+          </header>
           <div className="eh-best-sellers-viewport">
             <AnimateStagger className="eh-best-sellers-track">
               {bestSellers.map((product) => (
