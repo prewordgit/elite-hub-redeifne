@@ -1069,3 +1069,16 @@ button, a, input, select, textarea { overflow-wrap: normal; }
     max-width: 300px;
   }
 }
+
+
+/* Match New Arrivals section surface and text contrast with Best Sellers */
+.home-page > section.eh-products:not(.eh-best-sellers) {
+  background: #eeeeeb;
+  color: #171717;
+}
+.home-page > section.eh-products:not(.eh-best-sellers) .eh-section-header h2 {
+  color: #171717;
+}
+.home-page > section.eh-products:not(.eh-best-sellers) .eh-section-header p {
+  color: #555b60;
+}
