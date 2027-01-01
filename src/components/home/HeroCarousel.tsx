@@ -82,14 +82,14 @@ export function HeroCarousel() {
         </div>
       </div>
       <div className="eh-hero-image">
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="sync">
           <motion.picture
             key={activeBanner.id}
             className="eh-hero-picture"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.45 }}
+            initial={{ opacity: 0, scale: 1.015 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.995 }}
+            transition={{ opacity: { duration: 0.65, ease: "easeInOut" }, scale: { duration: 0.8, ease: "easeOut" } }}
           >
             <source media="(max-width: 767px)" srcSet={activeBanner.mobileImage || activeBanner.desktopImage} />
             <img src={activeBanner.desktopImage} alt={activeBanner.title} />
