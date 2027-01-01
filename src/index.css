@@ -945,3 +945,57 @@ button, a, input, select, textarea { overflow-wrap: normal; }
   .eh-filter-section-trigger { min-height:54px; }
   .eh-filter-option { min-height:38px; }
 }
+
+
+/* Best Sellers — horizontal product rail inspired by FabriLife's clean retail layout */
+.eh-best-sellers {
+  padding-block: 56px 64px;
+  background: #f6f6f4;
+}
+.eh-best-sellers .eh-section-header {
+  margin-bottom: 28px;
+}
+.eh-best-sellers-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+.eh-best-sellers-track {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 12px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.eh-best-sellers-track::-webkit-scrollbar {
+  display: none;
+}
+.eh-best-sellers-item {
+  flex: 0 0 320px;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+@media (max-width: 767px) {
+  .eh-best-sellers {
+    padding-block: 44px 48px;
+  }
+  .eh-best-sellers .eh-section-header {
+    margin-bottom: 20px;
+  }
+  .eh-best-sellers-track {
+    gap: 14px;
+    margin-right: -16px;
+    padding-right: 16px;
+  }
+  .eh-best-sellers-item {
+    flex-basis: 76vw;
+    max-width: 300px;
+  }
+}
