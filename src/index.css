@@ -882,33 +882,33 @@ button, a, input, select, textarea { overflow-wrap: normal; }
 }
 .eh-hero-carousel .eh-hero-image::after {
   background:
-    radial-gradient(ellipse 58% 48% at 50% 48%,
-      rgba(17,17,17,.30) 0%,
-      rgba(17,17,17,.18) 42%,
-      rgba(17,17,17,.06) 72%,
+    radial-gradient(ellipse 62% 52% at 50% 48%,
+      rgba(17,17,17,.46) 0%,
+      rgba(17,17,17,.30) 42%,
+      rgba(17,17,17,.10) 76%,
       transparent 100%),
     linear-gradient(
       0deg,
-      rgba(17,17,17,.44) 0%,
-      rgba(17,17,17,.20) 22%,
-      rgba(17,17,17,.06) 48%,
-      transparent 70%
+      rgba(17,17,17,.58) 0%,
+      rgba(17,17,17,.28) 24%,
+      rgba(17,17,17,.08) 52%,
+      transparent 76%
     );
 }
 @media (max-width: 767px) {
   .eh-hero-carousel .eh-hero-image::after {
     background:
-      radial-gradient(ellipse 82% 46% at 50% 55%,
-        rgba(17,17,17,.32) 0%,
-        rgba(17,17,17,.18) 48%,
-        rgba(17,17,17,.05) 78%,
+      radial-gradient(ellipse 86% 50% at 50% 55%,
+        rgba(17,17,17,.48) 0%,
+        rgba(17,17,17,.30) 48%,
+        rgba(17,17,17,.08) 80%,
         transparent 100%),
       linear-gradient(
         0deg,
-        rgba(17,17,17,.48) 0%,
-        rgba(17,17,17,.22) 24%,
-        rgba(17,17,17,.06) 54%,
-        transparent 78%
+        rgba(17,17,17,.62) 0%,
+        rgba(17,17,17,.32) 26%,
+        rgba(17,17,17,.08) 58%,
+        transparent 82%
       );
   }
   .eh-hero-carousel .eh-hero-copy {
